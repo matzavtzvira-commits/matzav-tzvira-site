@@ -8,7 +8,7 @@ import { usePostHog } from "posthog-js/react";
 const CARDCOM_URL = "https://secure.cardcom.solutions/EA/EA5/WzfQFUyIIEWrawhrZu8o6Q/PaymentSP";
 // Google Calendar appointment schedule for the 10-minute question call.
 // TODO: replace with the booking link once it is created.
-const BOOKING_URL = "";
+const BOOKING_URL = "https://calendar.app.google/HBX4SXRJLecwyDAq6";
 // Up to 20 ליוויים a month. When the month is full, set to false:
 // the pay button turns into a link to the waitlist.
 const SPOTS_OPEN = true;
