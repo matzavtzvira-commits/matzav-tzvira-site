@@ -9,9 +9,11 @@ const CARDCOM_LIST = "https://secure.cardcom.solutions/api/v11/Transactions/List
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://matzavtzvira.co.il";
 const SYNC_URL = process.env.VIP_CARDCOM_SYNC_URL || "https://tasks-dashboard-gamma.vercel.app/api/vip-cardcom-sync";
 
-// ליווי is 790, or 590 with the 200 coupon; 1390 = ליווי VIP למאסטריות page.
+// ליווי is 1490 (direct page /vip/join, from 11.2026); legacy 790, or 590 with
+// the 200 coupon; 1390 = ליווי VIP למאסטריות page.
 // (Course/digital = 297, legacy 597/1190 - excluded.)
-const LIVUY_AMOUNTS = [790, 590, 1390];
+const LIVUY_AMOUNTS = [1490, 790, 590, 1390];
+const LIVUY_DEFAULT_AMOUNT = 1490;
 
 function ddmmyyyy(d: Date): string {
   const p = new Intl.DateTimeFormat("en-GB", {
@@ -88,7 +90,7 @@ export async function GET(req: NextRequest) {
     seen.add(dedupeKey);
     clients.push({
       name: (t.CardOwnerName || "").trim() || email || phone || "לקוחה",
-      email, phone, amount: LIVUY_AMOUNTS.includes(amount) ? amount : 790,
+      email, phone, amount: amount > 0 ? amount : LIVUY_DEFAULT_AMOUNT,
       date: t.CreateDate ? t.CreateDate.slice(0, 10) : "",
     });
   }
