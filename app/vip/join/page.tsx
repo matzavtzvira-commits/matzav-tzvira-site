@@ -190,7 +190,9 @@ export default function VipJoinPage() {
           <strong style={{ color: white }}>את מאשרת. אנחנו מבצעות.</strong>
         </p>
         <p className="vj-rise vj-d3" style={{ color: dim, fontSize: "0.98rem", lineHeight: 1.8, margin: "0 auto 28px" }}>
-          דווקא כשהכל מרגיש בסדר, הכסף נשחק בשקט.
+          רק את יודעת כמה פעמים אמרת &quot;אני צריכה לבדוק את זה&quot;.
+          <br />
+          הפעם, אנחנו בודקות בשבילך.
         </p>
         <div className="vj-rise vj-d4">
           <a href="#join" className="vj-btn" style={{ position: "relative", display: "inline-block", textDecoration: "none" }}>
