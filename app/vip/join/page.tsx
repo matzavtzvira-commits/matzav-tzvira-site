@@ -282,10 +282,6 @@ export default function VipJoinPage() {
             </p>
             <p style={{ color: soft, fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 14px", textAlign: "center" }}>
               אפשר לקבוע שיחה קצרה של 10 דקות, בלי שום התחייבות.
-              <br />
-              שני, שלישי ורביעי בבוקר (9:00-13:00)
-              <br />
-              שני ורביעי בערב (21:00-23:00)
             </p>
             <p style={{ textAlign: "center", margin: 0 }}>
               <AskLink text="לקביעת שיחה קצרה" />
