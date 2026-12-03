@@ -9,6 +9,28 @@ export default function VipThankYouPage() {
     posthog?.capture("purchase", { product: "ליווי VIP" });
   }, [posthog]);
 
+  // Take the payment in right away (dashboard + onboarding form email) instead
+  // of waiting for the next morning's sync. Cardcom may need a few seconds to
+  // list the new transaction, so retry a couple of times until it lands.
+  useEffect(() => {
+    let cancelled = false;
+    const delays = [0, 15000, 45000];
+    (async () => {
+      for (const d of delays) {
+        if (d) await new Promise(r => setTimeout(r, d));
+        if (cancelled) return;
+        try {
+          const res = await fetch("/api/vip-payment-sync-now", { method: "POST" });
+          const data = await res.json();
+          if (data?.synced > 0 || data?.skipped) return;
+        } catch {
+          // ignore - the daily sync is the safety net
+        }
+      }
+    })();
+    return () => { cancelled = true; };
+  }, []);
+
   const steps = [
     {
       icon: "📩",
