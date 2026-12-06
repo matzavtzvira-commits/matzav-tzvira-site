@@ -13,9 +13,10 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://matzavtzvira.co.il
 const SYNC_URL = process.env.VIP_CARDCOM_SYNC_URL || "https://tasks-dashboard-gamma.vercel.app/api/vip-cardcom-sync";
 
 // ליווי is 1490 (direct page /vip/join, from 11.2026); legacy 790, or 590 with
-// the 200 coupon; 1390 = ליווי VIP למאסטריות page.
+// the 200 coupon; 1390 = ליווי VIP למאסטריות page; 1290 = special-price
+// ליווי page (12.2026).
 // (Course/digital = 297, legacy 597/1190 - excluded.)
-const LIVUY_AMOUNTS = [1490, 790, 590, 1390];
+const LIVUY_AMOUNTS = [1490, 790, 590, 1390, 1290];
 const LIVUY_DEFAULT_AMOUNT = 1490;
 
 function ddmmyyyy(d: Date): string {
