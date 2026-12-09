@@ -406,14 +406,14 @@ function TurningPoint() {
               ושאלתי אותה שאלה אחת פשוטה:
             </p>
             <p style={{ color: white, fontSize: "1.05rem", fontWeight: 800, marginBottom: 16 }}>
-              "כמה דמי ניהול את משלמת בפנסיה?"
+              "כמה דמי ניהול את משלמת על החיסכון הפנסיוני שלך?"
             </p>
             <p style={{ color: "rgba(255,255,255,0.8)", fontSize: "0.95rem", lineHeight: 1.8, marginBottom: 16 }}>
               היא לא ידעה.
               <br />
               פתחנו ביחד את הדוח האחרון.
               <br />
-              גילינו שהיא משלמת 1.83% במקום 0.1%.
+              גילינו שהיא משלמת 1.83% מהצבירה, במקום 0.1%.
             </p>
             <p style={{ fontSize: "2.2rem", fontWeight: 900, color: green, margin: "0 0 4px", lineHeight: 1.1 }}>431,000 ש"ח</p>
             <p style={{ color: "rgba(255,255,255,0.55)", fontSize: "0.88rem", fontStyle: "italic", margin: "0 0 12px" }}>ההפרש לאורך 25 שנה.</p>
