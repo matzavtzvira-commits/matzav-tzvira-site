@@ -92,7 +92,7 @@ function StickyBtn() {
   }, []);
   return (
     <a href="#contact-form" style={{ position: "fixed", bottom: 24, left: 20, zIndex: 999, background: blue, color: white, borderRadius: 50, padding: "13px 22px", fontWeight: 800, fontSize: "0.88rem", textDecoration: "none", boxShadow: "0 4px 24px rgba(18,74,240,0.45)", opacity: vis ? 1 : 0, transform: vis ? "translateY(0)" : "translateY(16px)", pointerEvents: vis ? "auto" : "none", transition: "opacity 0.3s, transform 0.3s", whiteSpace: "nowrap", direction: "rtl" }}>
-      בדקי אם יש מקום
+      בדקי אם זה מתאים לך
     </a>
   );
 }
@@ -166,27 +166,12 @@ function VipHero() {
 
         {/* CTA */}
         <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.9 }} style={{ marginBottom: 40 }}>
-          <BrushBtn href="#contact-form">בדקי אם יש לך מקום במחזור הקרוב</BrushBtn>
+          <BrushBtn href="#contact-form">בדקי אם הליווי מתאים לך</BrushBtn>
           <p style={{ color: "rgba(255,255,255,0.38)", fontSize: "0.8rem", marginTop: 10 }}>
             ללא התחייבות - שיחת היכרות קצרה, בלי לחץ
           </p>
         </motion.div>
 
-        {/* SOLD OUT badges */}
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1, duration: 0.5 }}
-          style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
-          {[
-            { t: "מחזור ראשון - SOLD OUT", sold: true },
-            { t: "מחזור שני - SOLD OUT",   sold: true },
-            { t: "מחזור שלישי - SOLD OUT", sold: true },
-            { t: "מחזור רביעי - SOLD OUT", sold: true },
-            { t: "מחזור חמישי - הרשמה פתוחה", sold: false },
-          ].map(({ t, sold }, i) => (
-            <span key={i} style={{ background: sold ? "rgba(250,92,92,0.12)" : "rgba(33,240,176,0.12)", border: `1px solid ${sold ? "rgba(250,92,92,0.35)" : "rgba(33,240,176,0.35)"}`, color: sold ? red : green, fontSize: "0.78rem", fontWeight: 700, padding: "5px 14px", borderRadius: 50 }}>
-              {t}
-            </span>
-          ))}
-        </motion.div>
       </div>
 
       {/* Scroll arrows */}
@@ -260,7 +245,7 @@ function ProblemStats() {
         </div>
 
         <div style={{ marginTop: 40 }}>
-          <BrushBtn href="#contact-form">בדקי אם יש לך מקום במחזור הקרוב</BrushBtn>
+          <BrushBtn href="#contact-form">בדקי אם הליווי מתאים לך</BrushBtn>
         </div>
       </div>
       <style>{`@media(max-width:600px){ .stats-grid{ grid-template-columns:1fr!important; } }`}</style>
@@ -397,7 +382,7 @@ function TurningPoint() {
             <br />
             כולן שונות. רופאות, עורכות דין, בעלות עסקים, מנהלות.
             <br />
-            הכנסות שונות. גילאים שונות.
+            הכנסות שונות. גילאים שונים.
           </p>
 
           <p style={{ fontSize: "1.05rem", fontWeight: 700, color: blue, marginBottom: 24 }}>
@@ -523,7 +508,7 @@ function Authority() {
               </p>
             </div>
 
-            <BrushBtn href="#contact-form">בדקי אם יש לך מקום במחזור הקרוב</BrushBtn>
+            <BrushBtn href="#contact-form">בדקי אם הליווי מתאים לך</BrushBtn>
           </div>
         </div>
       </div>
@@ -641,7 +626,7 @@ function ValueStack() {
           *התוצאות משתנות בהתאם למצב האישי של כל לקוחה. הדוגמאות מבוססות על ממוצעי שוק ואינן מהוות הבטחה.
         </p>
 
-        <BrushBtn href="#contact-form" variant="green">בדקי אם יש לך מקום במחזור הקרוב</BrushBtn>
+        <BrushBtn href="#contact-form" variant="green">בדקי אם הליווי מתאים לך</BrushBtn>
       </div>
     </section>
   );
@@ -652,7 +637,7 @@ function VipTestimonials() {
   const testimonials = [
     { name: "שרי כ.", title: "מאמנת עסקית", ctx: "אמא ל-7", highlight: "311,000 ש\"ח - ההפרש לאורך הזמן", quote: "עשר שנים שילמתי לסוכן ולא שאלתי שאלות. הוא תמיד אמר 'הכל בסדר' ואני האמנתי לו. רבקי ביקשה ממני דוח פנסיה אחד. גיליתי 2% דמי ניהול. היא הסתכלה עלי ואמרה: 'את יודעת כמה זה שווה לך לאורך הזמן?' - 311,000 שקל. ישבתי דקה שלמה בשקט. לא ידעתי אם לבכות או לצחוק. תוך שבועיים הורדנו ל-0.8%. עשר שנים ישנתי. שבועיים שינו הכל." },
     { name: "מיכל ר.", title: "מנהלת שיווק", ctx: "אמא ל-4", highlight: "500,000 ש\"ח - מפנסיה לא פעילה שאוחדה", quote: "חשבתי שהסעיף של כספים אבודים לא רלוונטי לי. רבקי מצאה לי פנסיה לא פעילה שישבה שנים בלי שידעתי. אחדנו אותה, העברנו למסלול מנייתי - ומהחלטה הזו לבד הרווחתי חצי מיליון שקל. חצי מיליון. רק מזה. ובכל יום שהייתי ממשיכה לחכות - הייתי מפסידה ריבית דריבית שלא חוזרת. הרגשתי טיפשה. היא אמרה לי: 'את לא טיפשה, את עסוקה.' זה בדיוק מה שהייתי צריכה לשמוע." },
-    { name: "חנה ד.", title: "גננת עצמאית", ctx: "אמא ל-5", highlight: "187,000 ש\"ח חיסכון במשכנתא", quote: "הגעתי לרבקי בגלל המשכנתא. הרגשתי שמשהו לא מסתדר בתשלומים אבל לא הבנתי מספיק כדי לשאול שאלות. היא פירקה את כל המסלולים, מצאה שאני על מסלול יקר. המחזור לקח 3 שבועות. חסכתי 187,000 ש\"ח לאורך יתרת המשכנתא. זו חתונה שלמה לילד שלי. הכסף הזה היה שם כל הזמן. רק חיכה שמישהי תשאל את השאלות הנכונות." },
+    { name: "חנה ד.", title: "גננת עצמאית", ctx: "אמא ל-5", highlight: "187,000 ש\"ח חיסכון במשכנתא", quote: "הגעתי לרבקי בגלל המשכנתא. הרגשתי שמשהו לא מסתדר בתשלומים אבל לא הבנתי מספיק כדי לשאול שאלות. היא פירקה את כל המסלולים, מצאה שאני על מסלול יקר. המיחזור לקח 3 שבועות. חסכתי 187,000 ש\"ח לאורך יתרת המשכנתא. זו חתונה שלמה לילד שלי. הכסף הזה היה שם כל הזמן. רק חיכה שמישהי תשאל את השאלות הנכונות." },
     { name: "שירה ב.", title: "שכירה", ctx: "אמא ל-7, בלע\"ר", highlight: "250,000 ש\"ח - רק מחיסכון לכל ילד", quote: "כל הזמן ישב לי בראש שאני צריכה לטפל בחיסכון לכל ילד. שבעה ילדים, בלע\"ר - אז תחשבי כמה חשבונות. אבל רצונות לחוד ומעשים לחוד. הצוות של רבקי פשוט נכנס, התאים מסלולים, עשה פיזור השקעות נכון - בלי שהטרידו אותי בשאלות שלא הבנתי. במצטבר, רק מהחיסכון הזה לבד, הרווחתי 250,000 ש\"ח. זה נשמע לא הגיוני - אבל זאת האמת. לא היה לי זמן ולא סבלנות לטפל בזה. הצוות טיפל." },
     { name: "דבורה ח.", title: "", ctx: "", highlight: "פיזור השקעות נכון ובטוח - שלא הייתי מגיעה אליו לבד", quote: "הגעתי אליך כשהייתי בטוחה שאני \"מהיודעות\". שמתי את כל החיסכונות וההשקעות שלי במדד אחד - נשמע הגיוני, לא? רבקי הסתכלה על התמונה המלאה ועשתה לי פיזור נכון ובטוח. לא הייתי מגיעה לזה לבד. הכל כשר וברור - ובדיוק לכן זה עבד. תמשיכי בשליחות בכל הכח." },
   ];
@@ -664,7 +649,7 @@ function VipTestimonials() {
           <h2 style={{ fontSize: "clamp(1.8rem, 4vw, 2.4rem)", color: blue, marginTop: 8, lineHeight: 1.3 }}>
             מה אומרות הנשים
             <br />
-            שכבר עברו את המחזור.
+            שכבר עברו את הליווי.
           </h2>
         </div>
 
@@ -682,21 +667,14 @@ function VipTestimonials() {
               <p style={{ fontSize: "0.95rem", lineHeight: 1.8, color: "#292929", marginBottom: 20 }}>{t.quote}</p>
               <div>
                 <p style={{ fontWeight: 700, color: blue, fontSize: "0.9rem", margin: "0 0 2px" }}>{t.name}</p>
-                <p style={{ fontSize: "0.82rem", color: "#777", margin: 0 }}>{t.title} - {t.ctx}</p>
+                {(t.title || t.ctx) && <p style={{ fontSize: "0.82rem", color: "#777", margin: 0 }}>{[t.title, t.ctx].filter(Boolean).join(" - ")}</p>}
               </div>
             </motion.div>
           ))}
         </div>
 
         <div style={{ textAlign: "center" }}>
-          <div style={{ background: light, borderRadius: 16, padding: "16px 28px", display: "inline-block", marginBottom: 32 }}>
-            <p style={{ color: blue, fontWeight: 700, fontSize: "0.95rem", margin: 0 }}>
-              4 מחזורים SOLD OUT לפני שנפתחה ההרשמה הרשמית.
-              <span style={{ color: "#555", fontWeight: 400 }}> המחזור החמישי - הרשמה פתוחה.</span>
-            </p>
-          </div>
-          <br />
-          <BrushBtn href="#contact-form">בדקי אם יש לך מקום במחזור הקרוב</BrushBtn>
+          <BrushBtn href="#contact-form">בדקי אם הליווי מתאים לך</BrushBtn>
           <p style={{ color: "#888", fontSize: "0.82rem", marginTop: 10 }}>ללא התחייבות - שיחת היכרות קצרה, בלי לחץ</p>
         </div>
       </div>
@@ -718,19 +696,11 @@ function UrgencyQuote() {
             <br />
             השאלה היחידה היא: לאיזה כיוון.
           </p>
-          <p style={{ fontSize: "clamp(1.5rem, 3.5vw, 2.2rem)", fontWeight: 900, color: white, lineHeight: 1.3, marginBottom: 32 }}>
+          <p style={{ fontSize: "clamp(1.5rem, 3.5vw, 2.2rem)", fontWeight: 900, color: white, lineHeight: 1.3, marginBottom: 0 }}>
             כסף שלא עובד עבורך
             <br />
             <span style={{ color: red }}>עובד נגדך.</span>
           </p>
-          <div style={{ background: "rgba(33,240,176,0.1)", border: `1px solid rgba(33,240,176,0.3)`, borderRadius: 16, padding: "18px 28px", display: "inline-block" }}>
-            <p style={{ color: green, fontWeight: 800, fontSize: "0.95rem", margin: "0 0 4px" }}>
-              מחזור חמישי - 20 מקומות בלבד.
-            </p>
-            <p style={{ color: "rgba(255,255,255,0.6)", fontSize: "0.88rem", margin: 0 }}>
-              ארבעת המחזורים הקודמים SOLD OUT.
-            </p>
-          </div>
         </motion.div>
       </div>
     </section>
@@ -797,12 +767,7 @@ function WhyStory() {
 
         <motion.div initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
           style={{ background: "rgba(33,240,176,0.1)", border: `2px solid ${green}`, borderRadius: 16, padding: "20px 28px", textAlign: "center" }}>
-          <p style={{ color: white, fontWeight: 800, fontSize: "1.05rem", marginBottom: 4 }}>המחזור החמישי נפתח עכשיו.</p>
-          <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "0.9rem", marginBottom: 12 }}>
-            ארבעת המחזורים הקודמים SOLD OUT.
-            <br />
-            20 מקומות בלבד.
-          </p>
+          <p style={{ color: white, fontWeight: 800, fontSize: "1.05rem", marginBottom: 12 }}>את כבר משתדלת מספיק. הגיע הזמן שגם הכסף שלך יתחיל.</p>
           <BrushBtn href="#contact-form" variant="green">את מוכנה? נתחיל.</BrushBtn>
         </motion.div>
       </div>
@@ -951,9 +916,6 @@ function CtaForm() {
 
         {/* Form card */}
         <div className="form-card" style={{ background: `linear-gradient(160deg, ${blue} 0%, #0a38c4 100%)`, borderRadius: 28, padding: "48px 40px", boxShadow: `0 20px 60px rgba(18,74,240,0.28)`, textAlign: "center", position: "relative" }}>
-          <div style={{ position: "absolute", top: -16, left: "50%", transform: "translateX(-50%)", background: green, color: navy, borderRadius: 50, padding: "6px 24px", fontSize: "0.88rem", fontWeight: 800, whiteSpace: "nowrap" }}>
-            20 מקומות בלבד
-          </div>
 
           {submitted ? (
             <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }}>
@@ -977,7 +939,7 @@ function CtaForm() {
                 מוכנה שנתחיל לעשות?
               </h3>
               <p style={{ color: "rgba(255,255,255,0.7)", fontSize: "0.95rem", marginBottom: 28 }}>
-                להגשת מועמדות למחזור הקרוב - מלאי את הטופס, ומיד אחריו תוכלי לבחור לבד זמן לשיחת היכרות.
+                מלאי את הטופס, ומיד אחריו תוכלי לבחור לבד זמן לשיחת היכרות.
               </p>
 
               <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 16, marginBottom: 24 }}>
@@ -1000,7 +962,7 @@ function CtaForm() {
                   onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = "translateY(0)"; }}>
                   <div style={{ position: "absolute", inset: 0, pointerEvents: "none", backgroundImage: "url('/btn-green.svg?v=2')", backgroundRepeat: "no-repeat", backgroundSize: "110% 560%", backgroundPosition: "center 43%" }} />
                   <span style={{ position: "relative", zIndex: 1, color: navy, padding: "18px 48px", fontWeight: 800, fontSize: "1.1rem", display: "block" }}>
-                    {loading ? "שולחת..." : "בדקי אם יש לך מקום במחזור הקרוב"}
+                    {loading ? "שולחת..." : "בדקי אם הליווי מתאים לך"}
                   </span>
                 </button>
               </form>
@@ -1010,8 +972,6 @@ function CtaForm() {
                   כל חודש שעובר בלי זה - הזדמנות שאי אפשר להחזיר.
                 </p>
                 <p style={{ color: "rgba(255,255,255,0.5)", fontSize: "0.82rem", lineHeight: 1.7 }}>
-                  מספר המקומות מוגבל ל-20 בכל מחזור.
-                  <br />
                   אין דף סליקה אחרי הטופס - שיחת היכרות קצרה, בלי לחץ.
                 </p>
                 <div style={{ marginTop: 16 }}>{joinLink}</div>
