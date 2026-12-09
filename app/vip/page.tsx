@@ -228,7 +228,7 @@ function ProblemStats() {
           <p style={{ color: green, fontWeight: 800, fontSize: "1rem", marginBottom: 16 }}>ולכן בניתי את מצב צבירה VIP.</p>
           <p style={{ color: "rgba(255,255,255,0.8)", fontSize: "0.95rem", marginBottom: 16 }}>הדרך השלישית - שבה אני עושה הכל במקומך.</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 8, textAlign: "right" }}>
-            {["✦ מאחדת קופות ומורידה דמי ניהול", "✦ פותחת תיק השקעות ומנהלת אותו", "✦ בונה תוכנית השקעה מותאמת לך אישית"].map((p, i) => (
+            {["✦ מאחדת קופות ומורידה דמי ניהול", "✦ פותחת איתך תיק השקעות עצמאי, יד ביד", "✦ בונה תוכנית השקעה מותאמת לך אישית"].map((p, i) => (
               <p key={i} style={{ color: white, fontSize: "0.98rem", fontWeight: 600, margin: 0 }}>{p}</p>
             ))}
           </div>
