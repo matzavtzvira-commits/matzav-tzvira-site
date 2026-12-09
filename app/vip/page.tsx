@@ -2,6 +2,12 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import Navigation from "@/components/Navigation";
+import { usePostHog } from "posthog-js/react";
+
+// Google Calendar appointment page for the short intro call (same link as /vip/join).
+const BOOKING_URL = "https://calendar.app.google/HBX4SXRJLecwyDAq6";
+// Direct purchase page (price, what is included, Cardcom button).
+const JOIN_URL = "/vip/join";
 
 // ─── Colors ───────────────────────────────────────────────────────────────────
 const navy  = "#060D3C";
@@ -857,6 +863,15 @@ function CtaForm() {
   const [form, setForm] = useState({ name: "", phone: "", email: "" });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const posthog = usePostHog();
+  const track = (event: string) => { try { posthog?.capture(event); } catch { /* ignore */ } };
+
+  const joinLink = (
+    <a href={JOIN_URL} onClick={() => track("vip_form_join_click")}
+      style={{ color: green, fontWeight: 700, fontSize: "0.92rem", textDecoration: "underline", textUnderlineOffset: 4 }}>
+      כבר יודעת שאת רוצה? להצטרפות ישירה ←
+    </a>
+  );
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -943,11 +958,18 @@ function CtaForm() {
           {submitted ? (
             <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }}>
               <h3 style={{ color: white, fontSize: "1.4rem", fontWeight: 800, marginBottom: 12 }}>קיבלתי את הפנייה שלך!</h3>
-              <p style={{ color: "rgba(255,255,255,0.75)", fontSize: "1rem", lineHeight: 1.8 }}>
-                אחזור אלייך תוך 24 שעות לשיחת היכרות קצרה.
+              <p style={{ color: "rgba(255,255,255,0.8)", fontSize: "1rem", lineHeight: 1.8, marginBottom: 24 }}>
+                כדי שלא תצטרכי לחכות לטלפון -
+                <br />
+                בחרי לך עכשיו זמן שנוח לך לשיחת היכרות קצרה.
                 <br />
                 בלי לחץ, בלי התחייבות.
               </p>
+              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" onClick={() => track("vip_form_booking_click")}
+                style={{ display: "inline-block", background: green, color: navy, fontWeight: 800, fontSize: "1.05rem", padding: "16px 36px", borderRadius: 50, textDecoration: "none", boxShadow: "0 6px 24px rgba(33,240,176,0.35)", marginBottom: 24 }}>
+                לבחירת זמן לשיחה
+              </a>
+              <div>{joinLink}</div>
             </motion.div>
           ) : (
             <>
@@ -955,7 +977,7 @@ function CtaForm() {
                 מוכנה שנתחיל לעשות?
               </h3>
               <p style={{ color: "rgba(255,255,255,0.7)", fontSize: "0.95rem", marginBottom: 28 }}>
-                להגשת מועמדות למחזור הקרוב - מלאי את הטופס ואני אחזור אלייך תוך 24 שעות.
+                להגשת מועמדות למחזור הקרוב - מלאי את הטופס, ומיד אחריו תוכלי לבחור לבד זמן לשיחת היכרות.
               </p>
 
               <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 16, marginBottom: 24 }}>
@@ -992,6 +1014,7 @@ function CtaForm() {
                   <br />
                   אין דף סליקה אחרי הטופס - שיחת היכרות קצרה, בלי לחץ.
                 </p>
+                <div style={{ marginTop: 16 }}>{joinLink}</div>
               </div>
             </>
           )}

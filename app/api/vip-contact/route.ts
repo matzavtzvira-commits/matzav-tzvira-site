@@ -71,7 +71,7 @@ export async function POST(req: NextRequest) {
           </table>
 
           <div style="margin-top: 28px; background: #124AF0; border-radius: 12px; padding: 16px 20px; text-align: center;">
-            <p style="color: #21F0B0; font-weight: bold; margin: 0;">${isWaitlist ? "רישום מוקדם - לחזור אחרי החגים לשיחת התאמה" : isMaastariot ? "מאסטרית - מחיר מיוחד לבוגרות, לחזור בימים הקרובים לשיחת טלפון" : "מחזור שלישי - לחזור תוך 24 שעות לשיחת היכרות"}</p>
+            <p style="color: #21F0B0; font-weight: bold; margin: 0;">${isWaitlist ? "רישום מוקדם - לחזור אחרי החגים לשיחת התאמה" : isMaastariot ? "מאסטרית - מחיר מיוחד לבוגרות, לחזור בימים הקרובים לשיחת טלפון" : "קיבלה קישור ליומן לקביעת שיחה - אם לא קבעה עד מחר, להתקשר"}</p>
           </div>
         </div>
       `,
