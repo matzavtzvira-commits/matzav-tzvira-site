@@ -1,20 +1,23 @@
 import type { NextConfig } from "next";
 
-const LOVABLE_BASE = "https://visual-vanguard-flow.lovable.app";
+// The Lovable app was renamed: visual-vanguard-flow.lovable.app now returns "Project not found".
+const LOVABLE_BASE = "https://matzav-tzvira.lovable.app";
 
 const lovablePaths = [
   "/compound-interest",
   "/pension",
   "/study-fund",
-  "/teachers-fund",
+  "/keren-morot",
   "/management-fees",
   "/budget",
-  "/income",
+  "/miri-batya",
   "/inflation",
   "/child-savings",
   "/dca",
   "/quiet-wealth-tax",
   "/accumulating-vs-distributing",
+  "/chatuna",
+  "/stock-market",
   "/calculator",
   "/course-dashboard",
   "/pension-dashboard",
@@ -22,15 +25,28 @@ const lovablePaths = [
   "/my-links",
 ];
 
+// Old paths that live under a different name in the Lovable app.
+const lovableAliases: Record<string, string> = {
+  "/teachers-fund": "/keren-morot",
+  "/income": "/miri-batya",
+};
+
 const nextConfig: NextConfig = {
   // The VIP Ogen draft (lib/vip/gmail-draft.ts) talks IMAP from Node; keep these unbundled.
   serverExternalPackages: ["imapflow", "nodemailer"],
   async redirects() {
-    return lovablePaths.map((path) => ({
-      source: path,
-      destination: `${LOVABLE_BASE}${path}`,
-      permanent: false,
-    }));
+    return [
+      ...lovablePaths.map((path) => ({
+        source: path,
+        destination: `${LOVABLE_BASE}${path}`,
+        permanent: false,
+      })),
+      ...Object.entries(lovableAliases).map(([source, target]) => ({
+        source,
+        destination: `${LOVABLE_BASE}${target}`,
+        permanent: false,
+      })),
+    ];
   },
   async headers() {
     const cacheImmutable = [
