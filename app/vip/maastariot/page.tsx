@@ -2,6 +2,25 @@
 import { useState } from "react";
 import { usePostHog } from "posthog-js/react";
 
+// ─── Settings (update here) ──────────────────────────────────────────────────
+// Cardcom page "ליווי VIP למאסטריות": 1,290 (1,490 crossed out), up to 5 installments,
+// success redirect -> /vip/thankyou (checked 10.12.2026). 1290 is in LIVUY_AMOUNTS.
+const CARDCOM_URL = "https://secure.cardcom.solutions/EA/EA5/EmQvTNotkimPFAUdGVxw/PaymentSP";
+// Same 10-minute call calendar as /vip/join.
+const BOOKING_URL = "https://calendar.app.google/HBX4SXRJLecwyDAq6";
+const PRICE = "1,290";
+const REGULAR_PRICE = "1,490";
+const INSTALLMENTS = 5;
+const INSTALLMENT_AMOUNT = "258";
+
+const included = [
+  "מיפוי של כל הכסף במקום אחד: פנסיה, השתלמות, גמל, חיסכון לכל ילד",
+  "בדיקת דמי ניהול, ופעולה להוריד אותם",
+  "סדר לחתונות הילדים, עם תוכנית פעולה מדויקת",
+  "פיזור נכון לכל מטרה, ומסלולים כשרים למי שחשוב לה",
+  "איתור כספים אבודים, ודשבורד אישי (או PDF מסודר)",
+];
+
 // ─── Colors ───────────────────────────────────────────────────────────────────
 const navy  = "#060D3C";
 const blue  = "#124AF0";
@@ -16,6 +35,11 @@ export default function VipMaastariotPage() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
+  const [showForm, setShowForm] = useState(false);
+
+  const track = (event: string) => {
+    try { posthog?.capture(event); } catch { /* silent */ }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -99,6 +123,8 @@ export default function VipMaastariotPage() {
           .ms-logo { opacity: 1; }
         }
         .ms-card input::placeholder { color: rgba(255,255,255,0.65); }
+        .ms-btn { transition: transform 0.2s; }
+        .ms-btn:hover { transform: translateY(-3px); }
         @media(max-width:520px){ .ms-logo-wrap{ width:116px!important; height:116px!important; margin-bottom:32px!important; } .ms-card{ padding:32px 20px!important; border-radius:20px!important; } }
       `}</style>
 
@@ -161,12 +187,33 @@ export default function VipMaastariotPage() {
 
             <div className="ms-card ms-rise ms-d5" style={card}>
               {/* הטבת מאסטריות */}
-              <div style={{ border: `1.5px dashed ${gold}`, borderRadius: 14, padding: "14px 16px", marginBottom: 24 }}>
-                <p style={{ color: gold, fontWeight: 800, fontSize: "1.02rem", margin: "0 0 4px" }}>
+              <div style={{ border: `1.5px dashed ${gold}`, borderRadius: 14, padding: "16px 16px 18px", marginBottom: 22 }}>
+                <p style={{ color: gold, fontWeight: 800, fontSize: "1.02rem", margin: "0 0 10px" }}>
                   ✨ מחיר מיוחד למאסטריות
                 </p>
-                <p style={{ color: "rgba(255,255,255,0.8)", fontSize: "0.92rem", lineHeight: 1.7, margin: 0 }}>
-                  בגלל שאת כבר מאסטרית, מחכה לך מחיר שלא פתוח לאף אחת אחרת.
+                <p style={{ margin: "0 0 2px", lineHeight: 1.1 }}>
+                  <span style={{ color: "rgba(255,255,255,0.55)", fontSize: "1.15rem", textDecoration: "line-through", marginLeft: 12 }}>
+                    {REGULAR_PRICE} ש״ח
+                  </span>
+                  <span style={{ color: white, fontWeight: 900, fontSize: "clamp(2rem, 7vw, 2.6rem)" }}>
+                    {PRICE} ש״ח
+                  </span>
+                </p>
+                <p style={{ color: "rgba(255,255,255,0.8)", fontSize: "0.95rem", margin: "6px 0 0" }}>
+                  או {INSTALLMENTS} תשלומים של {INSTALLMENT_AMOUNT} ש״ח
+                </p>
+              </div>
+
+              {/* מה מקבלים */}
+              <div style={{ textAlign: "right", margin: "0 0 22px" }}>
+                {included.map(item => (
+                  <p key={item} style={{ display: "flex", gap: 10, alignItems: "flex-start", color: "rgba(255,255,255,0.88)", fontSize: "0.95rem", lineHeight: 1.65, margin: "0 0 8px" }}>
+                    <span style={{ color: green, fontWeight: 800, flexShrink: 0 }}>✓</span>
+                    <span>{item}</span>
+                  </p>
+                ))}
+                <p style={{ color: "rgba(255,255,255,0.7)", fontSize: "0.9rem", lineHeight: 1.65, margin: "10px 0 0" }}>
+                  את מאשרת. אנחנו מבצעות.
                 </p>
               </div>
 
@@ -176,7 +223,56 @@ export default function VipMaastariotPage() {
                 הגיע הזמן שגם הכסף שלך ישתדל בשבילך.
               </p>
 
-              <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+              {/* כפתור תשלום */}
+              <a
+                href={CARDCOM_URL}
+                onClick={() => track("vip_maastariot_pay_click")}
+                className="ms-btn"
+                style={{ position: "relative", display: "inline-block", textDecoration: "none" }}
+              >
+                <span style={{ position: "absolute", inset: 0, pointerEvents: "none", backgroundImage: "url('/btn-green.svg?v=2')", backgroundRepeat: "no-repeat", backgroundSize: "110% 560%", backgroundPosition: "center 43%" }} />
+                <span style={{ position: "relative", zIndex: 1, color: navy, padding: "17px 40px", fontWeight: 800, fontSize: "1.05rem", display: "block" }}>
+                  אני מצטרפת לליווי
+                </span>
+              </a>
+              <p style={{ color: "rgba(255,255,255,0.6)", fontSize: "0.85rem", margin: "10px 0 0" }}>
+                תשלום מאובטח. אחרי התשלום מגיע אלייך שאלון קצר למייל.
+              </p>
+
+              {/* שיחת התאמה */}
+              <div style={{ borderTop: "1px solid rgba(255,255,255,0.14)", marginTop: 26, paddingTop: 22 }}>
+                <p style={{ color: white, fontWeight: 800, fontSize: "1.02rem", margin: "0 0 6px" }}>
+                  רוצה קודם לדבר?
+                </p>
+                <p style={{ color: "rgba(255,255,255,0.75)", fontSize: "0.93rem", lineHeight: 1.7, margin: "0 0 14px" }}>
+                  קבעי שיחת התאמה קצרה של 10 דקות.
+                  <br />
+                  נבדוק יחד אם הליווי מתאים לך.
+                </p>
+                <a
+                  href={BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => track("vip_maastariot_booking_click")}
+                  style={{ display: "inline-block", color: white, fontWeight: 800, fontSize: "0.98rem", textDecoration: "none", border: `1.5px solid ${green}`, borderRadius: 999, padding: "12px 28px" }}
+                >
+                  לקביעת שיחת התאמה
+                </a>
+                {!showForm && (
+                  <p style={{ margin: "16px 0 0" }}>
+                    <button
+                      type="button"
+                      onClick={() => setShowForm(true)}
+                      style={{ background: "none", border: "none", color: "rgba(255,255,255,0.7)", fontFamily: "inherit", fontSize: "0.88rem", textDecoration: "underline", textUnderlineOffset: 4, cursor: "pointer", padding: 0 }}
+                    >
+                      מעדיפה שנחזור אלייך? השאירי פרטים
+                    </button>
+                  </p>
+                )}
+              </div>
+
+              {showForm && (
+              <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 18 }}>
                 {fields.map(({ key, placeholder, type }) => (
                   <input
                     key={key}
@@ -223,7 +319,7 @@ export default function VipMaastariotPage() {
                 >
                   <div style={{ position: "absolute", inset: 0, pointerEvents: "none", backgroundImage: "url('/btn-green.svg?v=2')", backgroundRepeat: "no-repeat", backgroundSize: "110% 560%", backgroundPosition: "center 43%" }} />
                   <span style={{ position: "relative", zIndex: 1, color: navy, padding: "17px 40px", fontWeight: 800, fontSize: "1.05rem", display: "block" }}>
-                    {loading ? "שולחת..." : "אני רוצה שיחה קצרה"}
+                    {loading ? "שולחת..." : "שתחזרו אליי"}
                   </span>
                 </button>
 
@@ -233,13 +329,14 @@ export default function VipMaastariotPage() {
                   </p>
                 )}
               </form>
+              )}
 
               <div style={{ borderTop: "1px solid rgba(255,255,255,0.14)", marginTop: 26, paddingTop: 20, textAlign: "center" }}>
                 <p style={{ color: green, fontWeight: 700, fontSize: "0.92rem", marginBottom: 10 }}>
-                  השיחה לא מחייבת אותך בכלום.
+                  שיחת ההתאמה לא מחייבת אותך בכלום.
                 </p>
                 <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "0.88rem", lineHeight: 1.8, margin: 0 }}>
-                  אין תשלום ואין הרשמה בשלב הזה.
+                  אפשר להגיד &quot;תודה, לא עכשיו&quot; ולהיפרד בחיוך.
                   <br />
                   במקרה הטוב - תצאי עם שלווה, בהירות וסדר.
                   <br />
@@ -255,6 +352,8 @@ export default function VipMaastariotPage() {
 
         {/* אחריות משפטית */}
         <p style={{ color: "rgba(255,255,255,0.35)", fontSize: "0.76rem", lineHeight: 1.7, marginTop: 24, marginBottom: 0 }}>
+          תוצאות משתנות מאישה לאישה.
+          <br />
           כל האמור הוא למטרת העשרה והדרכה בלבד ואינו מהווה ייעוץ פיננסי,
           <br />
           המלצה להשקעה או תחליף לייעוץ מקצועי.
