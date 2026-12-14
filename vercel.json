@@ -11,6 +11,10 @@
     {
       "path": "/api/cron/vip-call-queue",
       "schedule": "0 5 * * 0"
+    },
+    {
+      "path": "/api/cron/boomerang-to-base",
+      "schedule": "0 8 * * *"
     }
   ]
 }
