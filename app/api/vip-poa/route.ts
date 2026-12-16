@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
+import { TZ } from "@/lib/vip/dates";
 
 const POA_PARAGRAPHS = [
   'ממנה ומיפה בזה את כוחו של מצב צבירה (עוסק פטור) 311127716 ו/או כל מי שעובד בעסק ו/או כל מי שבא מכוחה, כבא כוחי החוקי והמורשה מטעמם, לעשות ולדבר בשמי, עבורי ובמקומי את כל הפעולות הבאות להלן, וכל אחת מהן בנפרד כדלהלן:',
@@ -28,7 +29,7 @@ export async function POST(req: NextRequest) {
 
     const base64 = String(signature).replace(/^data:image\/\w+;base64,/, "");
     const sigBuffer = Buffer.from(base64, "base64");
-    const stamp = new Date().toLocaleString("he-IL", { dateStyle: "long", timeStyle: "short" });
+    const stamp = new Date().toLocaleString("he-IL", { dateStyle: "long", timeStyle: "short", timeZone: TZ });
 
     const paras = POA_PARAGRAPHS
       .map(p => `<p style="font-size:14px;color:#333;line-height:1.85;margin:0 0 10px;">${p}</p>`)

@@ -19,6 +19,17 @@ const SYNC_URL = process.env.VIP_CARDCOM_SYNC_URL || "https://tasks-dashboard-ga
 const LIVUY_AMOUNTS = [1490, 790, 590, 1390, 1290];
 const LIVUY_DEFAULT_AMOUNT = 1490;
 
+// Test purchases are paid with the business's own Gmail inbox (matzav.tzvira@,
+// m.atzavtzvira@, matzavtzvira+viptest@ ...). Gmail ignores dots and anything
+// after "+", so all of these land in one inbox. Such a payment is never a real
+// client: skip it so tests don't enter the dashboard or the closings count.
+function isOwnInboxTest(email: string | null): boolean {
+  if (!email) return false;
+  const [local, domain] = email.toLowerCase().split("@");
+  if (domain !== "gmail.com" && domain !== "googlemail.com") return false;
+  return local.split("+")[0].replace(/\./g, "") === "matzavtzvira";
+}
+
 function ddmmyyyy(d: Date): string {
   const p = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Jerusalem", day: "2-digit", month: "2-digit", year: "numeric",
@@ -100,6 +111,7 @@ export async function runPaymentSync(opts: { dry: boolean; daysBack: number; tri
     const email = (t.CardOwnerEmail || "").trim() || null;
     const phone = (t.CardOwnerPhone || "").trim() || null;
     if (!email && !phone) continue;
+    if (isOwnInboxTest(email)) continue;
     const dedupeKey = (email || "") + "|" + (phone || "");
     if (seen.has(dedupeKey)) continue;
     seen.add(dedupeKey);
