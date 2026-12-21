@@ -15,6 +15,14 @@
     {
       "path": "/api/cron/boomerang-to-base",
       "schedule": "0 8 * * *"
+    },
+    {
+      "path": "/api/cron/cbb-delivery",
+      "schedule": "30 7 * * *"
+    },
+    {
+      "path": "/api/cron/cbb-delivery",
+      "schedule": "30 19 * * 6"
     }
   ]
 }
