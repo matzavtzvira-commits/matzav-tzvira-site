@@ -207,10 +207,13 @@ ${P("בדף ההורדה מחכים לך<br>כל השלבים, עם הסבר<br>
 <h3 style="margin:40px 0 14px;font-size:19px;color:#0b1a3a">לפני שמתחילים</h3>
 ${P("כדי לעבוד איתו צריך<br>מנוי Claude Pro.<br>אם עוד אין לך, פותחים אותו כאן:")}
 <div style="text-align:center;margin:0 0 30px"><a href="https://claude.com/pricing" style="display:inline-block;background:#1d4ed8;color:#fff;text-decoration:none;font-weight:bold;font-size:16px;padding:12px 28px;border-radius:40px">לפתיחת מנוי לקלוד</a></div>
-${P("הקישור אישי ותקף ל-90 יום.<br>שמרי את המייל הזה.")}
+<h3 style="margin:40px 0 14px;font-size:19px;color:#0b1a3a">הקישור הזה רק שלך</h3>
+${P("הוא נוצר במיוחד בשבילך,<br>ומיועד לשימוש שלך בלבד.<br>בבקשה לא להעביר אותו הלאה.")}
+${P("הוא פעיל 90 יום מיום הקנייה.<br>כדאי להוריד את הקובץ כבר עכשיו<br>ולשמור אותו במחשב.")}
 ${P(`נתקעת? כתבי לי:<br><a href="mailto:${CBB_SUPPORT_EMAIL}" style="color:#1d4ed8">${CBB_SUPPORT_EMAIL}</a>`)}
 ${P("שיהיה בהצלחה,<br>קלוד בנעלי בית")}
-<p style="margin:40px 0 0;font-size:13px;color:#6b7280">Claude ו-Claude Code הם סימנים מסחריים של Anthropic. המוצר אינו קשור ל-Anthropic.</p>
+<p style="margin:40px 0 8px;font-size:13px;color:#6b7280">המוצר מיועד לשימוש אישי של הקונה בלבד. אין להעביר, למכור או לשתף את הקובץ או את הקישור.</p>
+<p style="margin:0;font-size:13px;color:#6b7280">Claude ו-Claude Code הם סימנים מסחריים של Anthropic. המוצר אינו קשור ל-Anthropic.</p>
 </div></body></html>`;
   const text = [
     hi ? `${hi}, מזל טוב!` : "מזל טוב!",
@@ -221,9 +224,11 @@ ${P("שיהיה בהצלחה,<br>קלוד בנעלי בית")}
     "2. מחלצים את הקובץ ולוחצים פעמיים על ״התקנה-בלחיצה״.",
     "3. מאשרים כמה חלונות קטנים, וההתקנה עושה את השאר.",
     "", "כדי לעבוד איתו צריך מנוי Claude Pro. אם עוד אין לך, פותחים אותו כאן: https://claude.com/pricing",
-    "", "הקישור אישי ותקף ל-90 יום. שמרי את המייל הזה.",
+    "", "הקישור הזה רק שלך. הוא נוצר במיוחד בשבילך ומיועד לשימוש שלך בלבד. בבקשה לא להעביר אותו הלאה.",
+    "הוא פעיל 90 יום מיום הקנייה. כדאי להוריד את הקובץ כבר עכשיו ולשמור אותו במחשב.",
     "", `נתקעת? כתבי לי: ${CBB_SUPPORT_EMAIL}`,
     "", "שיהיה בהצלחה,", "קלוד בנעלי בית",
+    "", "המוצר מיועד לשימוש אישי של הקונה בלבד. אין להעביר, למכור או לשתף את הקובץ או את הקישור.",
   ].join("\n");
   return { subject, html, text };
 }

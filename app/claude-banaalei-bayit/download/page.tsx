@@ -52,6 +52,7 @@ export default async function DownloadPage({ searchParams }: { searchParams: Pro
       <div style={card}>
         <h1 style={h1}>הנה העובד החדש שלך</h1>
         <p style={p}>קובץ אחד, ואחריו כמה אישורים פשוטים.</p>
+        <p style={muted}>הדף הזה אישי, רק בשבילך, ולא להעברה.<br />הוא פעיל 90 יום מיום הקנייה, אז כדאי<br />להוריד את הקובץ עכשיו ולשמור אותו.</p>
         <div style={{ margin: "8px 0 34px" }}>
           <a href={href} style={btn}>להורדת הקובץ</a>
         </div>
@@ -74,6 +75,7 @@ export default async function DownloadPage({ searchParams }: { searchParams: Pro
         </div>
         <p style={muted}>יש סינון באינטרנט? אם משהו חסום,<br />ההתקנה תגיד לך בדיוק מה לבקש לפתוח.</p>
         <p style={muted}>נתקעת? כתבי לי:<br /><a href={`mailto:${SUPPORT}`} style={{ color: "#f0a27f" }}>{SUPPORT}</a></p>
+        <p style={{ ...muted, fontSize: 13, marginTop: 30 }}>המוצר מיועד לשימוש אישי של הקונה בלבד.<br />אין להעביר, למכור או לשתף את הקובץ או את הקישור.</p>
       </div>
     </main>
   );
