@@ -7,6 +7,10 @@ import s from "./page.module.css";
 // דף התשלום בקארדקום: קלוד בנעלי בית, 297 ש"ח
 const CARDCOM_URL = "https://secure.cardcom.solutions/EA/EA5/LMNHy9IHKkOVrHNWrD5Q/PaymentSP";
 const PRICE = "297";
+// מבצע 24 שעות לנרשמות (רבקי 22.12.2026). אחרי המועד הדף חוזר לבד ל-297. בקארדקום מחזירים ידנית.
+const EARLY_PRICE = "197";
+const EARLY_UNTIL = Date.parse("2026-12-23T12:00:00+02:00");
+const EARLY_LABEL = "עד מחר, רביעי, ב-12:00 בצהריים";
 const EMAIL = "matzavtzvira@gmail.com";
 
 type Task = { t: string; ask: string; tag?: string };
@@ -69,8 +73,8 @@ const faq = [
   { q: "נשמע טוב מדי. איפה הקאץ׳?", a: "אין קאץ׳, אבל יש אמת: הוא לא קוסם. משימה פשוטה הוא עושה מיד. משימה גדולה, כמו אתר או מערכת, לוקחת כמה בקשות ותיקונים, בדיוק כמו עם עובד אמיתי. ההבדל הוא שהוא לא נעלב. ועוד דבר אחד: למנוי של קלוד יש מכסת שימוש. אחרי יום עבודה ארוך וכבד, הוא עלול לבקש הפסקה של כמה שעות." },
   { q: "ניסיתי כבר צ׳אט GPT, ולא יצא מזה הרבה.", a: "צ׳אט נותן לך תשובה, ואת צריכה להעתיק, להדביק ולעשות את העבודה בעצמך. כאן הוא עושה את העבודה: יוצר את הקובץ, בונה את הדף, עורך את הסרטון ושומר אצלך במחשב." },
   { q: "אין לי זמן ללמוד עוד משהו.", a: "בגלל זה אין כאן מה ללמוד. אין סדנה ואין שיעורים. מתקינים בלחיצה, ומבקשים בעברית, כמו שכותבים הודעה." },
-  { q: "אני ממש לא טכנולוגית. אסתדר?", a: "בשבילך בדיוק בניתי את זה. לוחצים פעמיים על קובץ אחד, מאשרים כמה חלונות, וההתקנה עושה את השאר. אחר כך מדברים איתו בעברית, כמו שכותבים הודעה. יש גם סרטון שמראה כל צעד." },
-  { q: "זה באנגלית?", a: "את כותבת לו בעברית, והוא עונה בעברית. התפריטים של התוכנה עצמה באנגלית, והסרטון מראה בדיוק על מה ללחוץ." },
+  { q: "אני ממש לא טכנולוגית. אסתדר?", a: "בשבילך בדיוק בניתי את זה. לוחצים פעמיים על קובץ אחד, מאשרים כמה חלונות, וההתקנה עושה את השאר. אחר כך מדברים איתו בעברית, כמו שכותבים הודעה. ויש הוראות ברורות לכל צעד, עם מה כתוב על המסך ועל מה ללחוץ." },
+  { q: "זה באנגלית?", a: "את כותבת לו בעברית, והוא עונה בעברית. התפריטים של התוכנה עצמה באנגלית, וההוראות אומרות בדיוק על מה ללחוץ." },
   { q: "כמה זמן לוקחת ההתקנה?", a: "אם כבר יש במחשב חלק מהתוכנות, דקות ספורות. במחשב שאין בו כלום, ההתקנה מורידה כמה תוכנות בעצמה, וזה לוקח קצת יותר. את לא צריכה לעשות כלום חוץ מלחכות." },
   { q: "יש לי מק. זה יעבוד?", a: "כרגע לא. ההתקנה בנויה למחשבי Windows 10 ו-11." },
   { q: "יש לי סינון באינטרנט.", a: "בקשי מספק הסינון לפתוח את קלוד ועוד כמה אתרים שההתקנה צריכה. אם משהו חסום, ההתקנה תגיד לך בדיוק מה לבקש." },
@@ -134,6 +138,12 @@ export default function ClaudeBanaaleiBayitPage() {
 
   const track = (where: string) => posthog?.capture("claude_banaalei_bayit_cta", { where });
   const [showSticky, setShowSticky] = useState(false);
+  const [early, setEarly] = useState(false);
+  const price = early ? EARLY_PRICE : PRICE;
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- השעה נבדקת רק בדפדפן, כדי שדף שנבנה מראש לא יציג מחיר שפג
+    if (Date.now() < EARLY_UNTIL) setEarly(true);
+  }, []);
   const mainRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -458,18 +468,19 @@ export default function ClaudeBanaaleiBayitPage() {
             <img src="/claude-banaalei-bayit/bundle.webp" alt="המארז של קלוד בנעלי בית, ומחשב נייד שהכלים עובדים בו" />
           </div>
           <div className={s.priceCard}>
-            <span className={s.badge}>מחיר השקה</span>
-            <div className={s.amount}>{PRICE}<small>₪</small></div>
+            <span className={s.badge}>{early ? "מבצע ל-24 שעות" : "מחיר השקה"}</span>
+            <div className={s.amount}>{early && <s className={s.was}>{PRICE}</s>}{price}<small>₪</small></div>
+            {early && <div className={s.earlyNote}>במקום {PRICE} ₪, {EARLY_LABEL}</div>}
             <div className={s.once}>תשלום אחד. ההתקנה ו-{N} הכלים.<br />בהמשך המחיר יעלה.</div>
             <ul className={s.includes}>
               <li>התקנה בלחיצה אחת, כולל כל התוכנות</li>
               <li>{N} כלים מוכנים בעברית</li>
               <li>בודקת איכות לכל תוצר, לפני שהוא מגיע אלייך</li>
               <li>שאלון היכרות, כדי שיכיר אותך ואת העסק</li>
-              <li>סרטון שמראה כל צעד בהתקנה</li>
+              <li>הוראות התקנה ברורות, צעד אחרי צעד</li>
               <li>מענה לשאלות במייל</li>
             </ul>
-            <Cta where="price" label={`אני רוצה אותו - ${PRICE} ₪`} onTrack={track} />
+            <Cta where="price" label={`אני רוצה אותו - ${price} ₪`} onTrack={track} />
             <p className={s.fine}>
               לשימוש יידרש מנוי לקלוד, 20 דולר לחודש (לפני מס, אם חל)<br />
               למחשבי Windows 10 ו-11 · מוצר דיגיטלי<br />
@@ -506,7 +517,7 @@ export default function ClaudeBanaaleiBayitPage() {
       </section>
 
       <a className={`${s.sticky} ${showSticky ? s.stickyOn : ""}`} href={CARDCOM_URL} onClick={() => track("sticky")}>
-        <span>קלוד בנעלי בית · {PRICE} ₪</span>
+        <span>קלוד בנעלי בית · {price} ₪</span>
         <b>אני רוצה ←</b>
       </a>
 
