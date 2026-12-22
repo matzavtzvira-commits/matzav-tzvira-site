@@ -8,6 +8,7 @@ export const metadata: Metadata = {
 };
 
 const SUPPORT = "matzavtzvira@gmail.com";
+const CLAUDE_PLANS = "https://claude.com/pricing";
 // Set when the install video is recorded (file on the site, not YouTube).
 const INSTALL_VIDEO = "";
 
@@ -66,7 +67,11 @@ export default async function DownloadPage({ searchParams }: { searchParams: Pro
             </div>
           ))}
         </div>
-        <p style={muted}>צריך מנוי Claude Pro (20 דולר לחודש, לפני מס אם חל).<br />אם עוד אין לך, פותחים אותו באתר claude.ai</p>
+        <div style={{ ...box, margin: "0 0 26px" }}>
+          <p style={{ ...p, margin: "0 0 16px" }}>כדי לעבוד איתו צריך מנוי לקלוד.<br />המסלול הבסיסי עולה 20 דולר לחודש<br />(לפני מס, אם חל).</p>
+          <a href={CLAUDE_PLANS} target="_blank" rel="noopener noreferrer" style={{ ...btn, fontSize: 17, padding: "13px 30px" }}>לפתיחת מנוי לקלוד</a>
+          <p style={{ ...muted, margin: "14px 0 0" }}>בעמוד שנפתח בוחרים במסלול Pro.<br />כבר יש לך מנוי? אפשר לדלג.</p>
+        </div>
         <p style={muted}>יש סינון באינטרנט? אם משהו חסום,<br />ההתקנה תגיד לך בדיוק מה לבקש לפתוח.</p>
         <p style={muted}>נתקעת? כתבי לי:<br /><a href={`mailto:${SUPPORT}`} style={{ color: "#f0a27f" }}>{SUPPORT}</a></p>
       </div>
