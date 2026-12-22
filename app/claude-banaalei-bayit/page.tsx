@@ -473,7 +473,7 @@ export default function ClaudeBanaaleiBayitPage() {
             {early && <div className={s.earlyNote}>במקום {PRICE} ₪, {EARLY_LABEL}</div>}
             <div className={s.once}>תשלום אחד. ההתקנה ו-{N} הכלים.<br />בהמשך המחיר יעלה.</div>
             <ul className={s.includes}>
-              <li>התקנה בלחיצה אחת, כולל כל התוכנות</li>
+              <li>התקנה בלחיצה וכמה אישורים פשוטים, כולל כל התוכנות</li>
               <li>{N} כלים מוכנים בעברית</li>
               <li>בודקת איכות לכל תוצר, לפני שהוא מגיע אלייך</li>
               <li>שאלון היכרות, כדי שיכיר אותך ואת העסק</li>
