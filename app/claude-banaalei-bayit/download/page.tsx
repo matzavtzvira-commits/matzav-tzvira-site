@@ -90,6 +90,12 @@ export default async function DownloadPage({ searchParams }: { searchParams: Pro
           <div dir="ltr" style={{ fontSize: 14, lineHeight: 1.8, color: "rgba(255,255,255,.85)", textAlign: "left", background: "rgba(0,0,0,.25)", borderRadius: 12, padding: "12px 16px", userSelect: "all" }}>
             {FILTER_SITES.map((l) => <div key={l}>{l}</div>)}
           </div>
+          <p style={{ ...muted, margin: "12px 0 8px" }}>ולעבודה עם הכלים (גופנים, תמונות, אווטאר, קול):</p>
+          <div dir="ltr" style={{ fontSize: 14, lineHeight: 1.8, color: "rgba(255,255,255,.85)", textAlign: "left", background: "rgba(0,0,0,.25)", borderRadius: 12, padding: "12px 16px", userSelect: "all" }}>
+            <div>fonts.googleapis.com, fonts.gstatic.com</div>
+            <div>pixabay.com, pexels.com, pin.it, i.pinimg.com</div>
+            <div>api.heygen.com, api.elevenlabs.io, generativelanguage.googleapis.com</div>
+          </div>
           <p style={{ ...muted, margin: "12px 0 0" }}>ואם בכל זאת משהו ייחסם,<br />ההתקנה תכתוב בדיוק מה לבקש.</p>
         </div>
         <p style={muted}>נתקעת? כתבי לי:<br /><a href={`mailto:${SUPPORT}`} style={{ color: "#f0a27f" }}>{SUPPORT}</a></p>
