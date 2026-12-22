@@ -1,7 +1,8 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { usePostHog } from "posthog-js/react";
 import { box, card, h1, muted, p, wrap } from "../download/ui";
+import s from "../page.module.css";
 
 const SUPPORT = "matzavtzvira@gmail.com";
 
@@ -39,9 +40,21 @@ export default function ThankYouClient() {
   return (
     <main style={wrap}>
       <div style={card}>
-        <div style={{ fontSize: 54, marginBottom: 8 }}>🎉</div>
+        {/* The product logo (same animated card as the landing page hero). */}
+        <div className={s.stage} style={{ marginBottom: 30, ["--orange-l" as string]: "#f0936b" } as CSSProperties} aria-hidden>
+          <div className={s.card}>
+            <div className={s.sweep} />
+            <div className={s.shoe}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/claude-banaalei-bayit/slipper.webp" alt="" />
+              <div className={s.flare} />
+            </div>
+            <div className={s.word}><span>claude</span><b>code</b></div>
+            <div className={s.sub}>בנעלי <b>בית</b></div>
+          </div>
+        </div>
         <h1 style={h1}>מזל טוב!</h1>
-        <p style={p}>העובד החדש שלך בדרך אלייך.</p>
+        <p style={p}>רציתי לתת לך את העובד הכי חרוץ שיש,<br />בלי שתצטרכי לקום מהספה.</p>
         <div style={box}>
           {shabbat ? (
             <p style={{ ...p, margin: 0 }}>המייל עם קישור ההורדה<br />יישלח אלייך במוצאי שבת.</p>
