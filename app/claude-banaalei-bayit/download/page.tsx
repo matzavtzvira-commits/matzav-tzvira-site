@@ -70,7 +70,8 @@ export default async function DownloadPage({ searchParams }: { searchParams: Pro
           <video src={INSTALL_VIDEO} controls playsInline style={{ width: "100%", borderRadius: 18, margin: "0 0 30px" }} />
         ) : null}
         <div style={box}>
-          <h2 style={{ fontSize: 22, margin: "0 0 22px" }}>ההתקנה, צעד אחרי צעד</h2>
+          <h2 style={{ fontSize: 22, margin: "0 0 10px" }}>ההתקנה, צעד אחרי צעד</h2>
+          <p style={{ ...muted, margin: "0 0 22px" }}>רוצה את זה על נייר, עם תמונה של כל מסך?<br /><a href="/claude-banaalei-bayit/install-guide.pdf" target="_blank" rel="noopener noreferrer" style={{ color: "#f0a27f", fontWeight: 700 }}>מדריך התקנה להדפסה (PDF)</a></p>
           {STEPS.map(([title, text], i) => (
             <div key={i} style={step}>
               <span style={num}>{i + 1}</span>
