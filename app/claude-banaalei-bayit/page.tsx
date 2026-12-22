@@ -10,7 +10,7 @@ const PRICE = "297";
 // מבצע 24 שעות לנרשמות (רבקי 22.12.2026). אחרי המועד הדף חוזר לבד ל-297. בקארדקום מחזירים ידנית.
 const EARLY_PRICE = "197";
 const EARLY_UNTIL = Date.parse("2026-12-23T12:00:00+02:00");
-const EARLY_LABEL = "עד מחר, רביעי, ב-12:00 בצהריים";
+const EARLY_LABEL = "עד רביעי, 23.12, ב-12:00 בצהריים";
 const EMAIL = "matzavtzvira@gmail.com";
 
 type Task = { t: string; ask: string; tag?: string };
