@@ -17,6 +17,10 @@
       "schedule": "0 8 * * *"
     },
     {
+      "path": "/api/cron/boomerang-mail-requests",
+      "schedule": "30 6 * * *"
+    },
+    {
       "path": "/api/cron/cbb-delivery",
       "schedule": "30 7 * * *"
     },
