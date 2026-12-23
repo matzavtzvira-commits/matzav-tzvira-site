@@ -57,7 +57,7 @@ export function verifyCbbToken(token: string | null | undefined): { ok: true; p:
     if (got.length !== want.length || !timingSafeEqual(got, want)) return { ok: false, reason: "invalid" };
     const p = JSON.parse(fromB64url(body).toString("utf8")) as CbbToken;
     if (!p || typeof p.x !== "number") return { ok: false, reason: "invalid" };
-    if (Date.now() / 1000 > p.x) return { ok: false, reason: "expired" };
+    // מ-23.12.2026 הקישור קבוע (אזור אישי). x נשאר בטוקן רק בשביל תאימות לקישורים שכבר נשלחו.
     return { ok: true, p };
   } catch {
     return { ok: false, reason: "invalid" };
@@ -195,22 +195,22 @@ export function buildDeliveryEmail(p: Purchase): { subject: string; html: string
   const html = `<!DOCTYPE html><html lang="he" dir="rtl"><body style="margin:0;background:#f4f6fb">
 <div style="max-width:560px;margin:0 auto;padding:32px 22px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.7;color:#1b2333;direction:rtl;text-align:right">
 ${P(hi ? `${esc(hi)}, מזל טוב!` : "מזל טוב!")}
-${P("קלוד בנעלי בית שלך<br>מוכן להורדה.")}
+${P("קלוד בנעלי בית שלך<br>מוכן להורדה.<br>באזור האישי שלך מחכים הקובץ,<br>14 הכלים ואיך מבקשים מכל אחד.")}
 <div style="text-align:center;margin:8px 0 34px">
-<a href="${url}" style="display:inline-block;background:#d97757;color:#fff;text-decoration:none;font-weight:bold;font-size:18px;padding:15px 34px;border-radius:40px">לדף ההורדה שלך</a>
+<a href="${url}" style="display:inline-block;background:#d97757;color:#fff;text-decoration:none;font-weight:bold;font-size:18px;padding:15px 34px;border-radius:40px">לאזור האישי שלך</a>
 </div>
 <h3 style="margin:40px 0 14px;font-size:19px;color:#0b1a3a">מה עושים עכשיו? 3 צעדים</h3>
-${P("1. נכנסים לדף ההורדה<br>ומורידים את הקובץ.")}
+${P("1. נכנסים לאזור האישי<br>ומורידים את הקובץ.")}
 ${P("2. מחלצים את הקובץ<br>ולוחצים פעמיים על<br>״התקנה-בלחיצה״.")}
 ${P("3. מאשרים כמה חלונות קטנים,<br>וההתקנה עושה את השאר.")}
-${P("בדף ההורדה מחכים לך<br>כל השלבים, עם הסבר<br>על כל חלון שיקפוץ.")}
+${P("באזור האישי מחכים לך<br>כל השלבים, עם הסבר<br>על כל חלון שיקפוץ.")}
 <h3 style="margin:40px 0 14px;font-size:19px;color:#0b1a3a">לפני שמתחילים</h3>
 ${P("כדי לעבוד איתו צריך<br>מנוי Claude Pro.<br>אם עוד אין לך, פותחים אותו כאן:")}
 <div style="text-align:center;margin:0 0 30px"><a href="https://claude.com/pricing" style="display:inline-block;background:#1d4ed8;color:#fff;text-decoration:none;font-weight:bold;font-size:16px;padding:12px 28px;border-radius:40px">לפתיחת מנוי לקלוד</a></div>
 <h3 style="margin:40px 0 14px;font-size:19px;color:#0b1a3a">הקישור הזה רק שלך</h3>
 ${P("הוא נוצר במיוחד בשבילך,<br>ומיועד לשימוש שלך בלבד.<br>בבקשה לא להעביר אותו הלאה.")}
-${P("הוא פעיל 90 יום מיום הקנייה.<br>כדאי להוריד את הקובץ כבר עכשיו<br>ולשמור אותו במחשב.")}
-${P(`יש סינון באינטרנט?<br>בדף ההורדה יש רשימה קצרה<br>לשלוח לספק הסינון לפני ההתקנה.`)}
+${P("הוא קבוע, אז כדאי לשמור את המייל הזה.<br>בכל עדכון, הגרסה החדשה<br>תחכה לך שם.")}
+${P(`יש סינון באינטרנט?<br>באזור האישי יש רשימה קצרה<br>לשלוח לספק הסינון לפני ההתקנה.`)}
 ${P(`נתקעת? כתבי לי:<br><a href="mailto:${CBB_SUPPORT_EMAIL}" style="color:#1d4ed8">${CBB_SUPPORT_EMAIL}</a>`)}
 ${P("שיהיה בהצלחה,<br>קלוד בנעלי בית")}
 <p style="margin:40px 0 8px;font-size:13px;color:#6b7280">המוצר מיועד לשימוש אישי של הקונה בלבד. אין להעביר, למכור או לשתף את הקובץ או את הקישור.</p>
@@ -219,15 +219,15 @@ ${P("שיהיה בהצלחה,<br>קלוד בנעלי בית")}
   const text = [
     hi ? `${hi}, מזל טוב!` : "מזל טוב!",
     "", "קלוד בנעלי בית שלך מוכן להורדה.",
-    "", `לדף ההורדה שלך: ${url}`,
+    "", `לאזור האישי שלך: ${url}`,
     "", "מה עושים עכשיו? 3 צעדים",
-    "1. נכנסים לדף ההורדה ומורידים את הקובץ.",
+    "1. נכנסים לאזור האישי ומורידים את הקובץ.",
     "2. מחלצים את הקובץ ולוחצים פעמיים על ״התקנה-בלחיצה״.",
     "3. מאשרים כמה חלונות קטנים, וההתקנה עושה את השאר.",
     "", "כדי לעבוד איתו צריך מנוי Claude Pro. אם עוד אין לך, פותחים אותו כאן: https://claude.com/pricing",
     "", "הקישור הזה רק שלך. הוא נוצר במיוחד בשבילך ומיועד לשימוש שלך בלבד. בבקשה לא להעביר אותו הלאה.",
-    "הוא פעיל 90 יום מיום הקנייה. כדאי להוריד את הקובץ כבר עכשיו ולשמור אותו במחשב.",
-    "", "יש סינון באינטרנט? בדף ההורדה יש רשימה קצרה לשלוח לספק הסינון לפני ההתקנה.",
+    "הוא קבוע, אז כדאי לשמור את המייל הזה. בכל עדכון, הגרסה החדשה תחכה לך שם.",
+    "", "יש סינון באינטרנט? באזור האישי יש רשימה קצרה לשלוח לספק הסינון לפני ההתקנה.",
     "", `נתקעת? כתבי לי: ${CBB_SUPPORT_EMAIL}`,
     "", "שיהיה בהצלחה,", "קלוד בנעלי בית",
     "", "המוצר מיועד לשימוש אישי של הקונה בלבד. אין להעביר, למכור או לשתף את הקובץ או את הקישור.",

@@ -1,0 +1,154 @@
+/* האזור האישי לקונים - באותה שפה של דף המכירה */
+.page {
+  --ink: #02040f;
+  --navy: #060d3c;
+  --blue: #124af0;
+  --blue-l: #5b86ff;
+  --orange: #d97757;
+  --orange-l: #f0936b;
+  --mint: #21f0b0;
+  direction: rtl;
+  text-align: right;
+  min-height: 100vh;
+  color: #fff;
+  font-family: var(--font-rubik), var(--font-heebo), Arial, sans-serif;
+  background:
+    radial-gradient(ellipse 70% 40% at 80% 0%, rgba(18, 74, 240, 0.35) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 35% at 10% 30%, rgba(217, 119, 87, 0.16) 0%, transparent 70%),
+    linear-gradient(180deg, var(--ink) 0%, #050b26 45%, #070f33 100%);
+}
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+
+/* ---------- פתיחה ---------- */
+.hero { text-align: center; padding: 54px 0 34px; }
+.shoe {
+  width: 170px; height: 170px; margin: 0 auto 10px; border-radius: 38px;
+  display: grid; place-items: center;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 30px 80px rgba(18, 74, 240, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.shoe img { width: 82%; height: 82%; object-fit: contain; }
+.kicker { font-size: 1rem; letter-spacing: 0.3px; color: rgba(255, 255, 255, 0.72); margin: 18px 0 6px; }
+.h1 { font-family: var(--font-heebo), sans-serif; font-weight: 900; font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.15; margin: 0 0 16px; }
+.h1 em {
+  font-style: normal;
+  background: linear-gradient(90deg, var(--orange-l), #b48cf0 50%, var(--blue-l));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.pill {
+  display: inline-flex; align-items: center; gap: 8px; font-size: 0.92rem; padding: 6px 16px; border-radius: 40px;
+  background: rgba(33, 240, 176, 0.1); border: 1px solid rgba(33, 240, 176, 0.35); color: #b9ffe9; margin-bottom: 26px;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint); }
+.cta {
+  display: inline-flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font-weight: 800; font-size: 1.2rem;
+  padding: 17px 40px; border-radius: 50px;
+  background: linear-gradient(90deg, var(--orange) 0%, #b866b8 55%, var(--blue) 100%);
+  box-shadow: 0 12px 36px rgba(217, 119, 87, 0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.cta:hover { transform: translateY(-2px); box-shadow: 0 16px 44px rgba(217, 119, 87, 0.5); }
+.ctaNote { margin: 16px auto 0; max-width: 460px; font-size: 0.95rem; line-height: 1.7; color: rgba(255, 255, 255, 0.7); }
+
+.nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 34px 0 0; }
+.nav a {
+  color: rgba(255, 255, 255, 0.85); text-decoration: none; font-size: 0.95rem; padding: 8px 18px; border-radius: 40px;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.nav a:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* ---------- סקשנים ---------- */
+.section { padding: 46px 0 10px; scroll-margin-top: 20px; }
+.h2 { font-family: var(--font-heebo), sans-serif; font-weight: 800; font-size: clamp(1.5rem, 4vw, 2rem); margin: 0 0 8px; }
+.lead { font-size: 1.05rem; line-height: 1.7; color: rgba(255, 255, 255, 0.72); margin: 0 0 24px; }
+.glass {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.13); border-radius: 22px; padding: 24px 24px;
+  backdrop-filter: blur(10px);
+}
+
+/* מה חדש */
+.update { display: grid; grid-template-columns: 120px 1fr; gap: 18px; padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.update:first-child { border-top: none; padding-top: 0; }
+.update:last-child { padding-bottom: 0; }
+.date { font-family: var(--font-poppins), sans-serif; font-weight: 600; color: var(--orange-l); direction: ltr; text-align: right; }
+.new { display: inline-block; margin: 0 10px; font-size: 0.75rem; font-weight: 700; padding: 2px 9px; border-radius: 20px; background: var(--orange); color: #fff; vertical-align: middle; }
+.update ul { margin: 0; padding: 0 1.1em 0 0; line-height: 1.8; color: rgba(255, 255, 255, 0.88); }
+
+/* התקנה */
+.twoCol { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; align-items: start; }
+.step { display: flex; gap: 14px; align-items: flex-start; margin: 0 0 18px; }
+.step:last-child { margin-bottom: 0; }
+.num {
+  flex: 0 0 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 0.95rem;
+  background: linear-gradient(135deg, var(--orange), var(--blue-l));
+}
+.stepText { line-height: 1.7; color: rgba(255, 255, 255, 0.86); }
+.stepText b { color: #fff; }
+.side p { line-height: 1.7; color: rgba(255, 255, 255, 0.82); margin: 0 0 14px; }
+.btnSmall {
+  display: inline-block; color: #fff; text-decoration: none; font-weight: 700; padding: 11px 24px; border-radius: 40px;
+  background: var(--blue); box-shadow: 0 8px 24px rgba(18, 74, 240, 0.4);
+}
+.link { color: var(--orange-l); font-weight: 700; }
+.muted { font-size: 0.92rem; color: rgba(255, 255, 255, 0.6) !important; }
+.sites {
+  direction: ltr; text-align: left; font-size: 0.85rem; line-height: 1.8; color: rgba(255, 255, 255, 0.85);
+  background: rgba(0, 0, 0, 0.3); border-radius: 12px; padding: 10px 14px; margin: 8px 0 12px; user-select: all;
+}
+
+/* הכלים */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.tool {
+  display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 20px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: border-color 0.2s, transform 0.2s;
+}
+.tool:hover { border-color: rgba(240, 147, 107, 0.5); transform: translateY(-2px); }
+.toolFirst { border-color: rgba(33, 240, 176, 0.45); background: linear-gradient(160deg, rgba(33, 240, 176, 0.12), rgba(255, 255, 255, 0.03)); }
+.toolHead { display: flex; align-items: center; gap: 12px; }
+.badge {
+  flex: 0 0 36px; height: 36px; border-radius: 12px; display: grid; place-items: center;
+  font-family: var(--font-poppins), sans-serif; font-weight: 600; font-size: 0.95rem;
+  background: rgba(18, 74, 240, 0.25); border: 1px solid rgba(91, 134, 255, 0.45); color: #cfdcff;
+}
+.toolName { font-weight: 800; font-size: 1.1rem; margin: 0; }
+.toolWhat { margin: 0; line-height: 1.65; color: rgba(255, 255, 255, 0.78); font-size: 0.97rem; }
+.note { font-size: 0.8rem; color: rgba(255, 255, 255, 0.55); margin: -4px 0 0; }
+.ask {
+  margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 10px; border-radius: 16px 16px 4px 16px;
+  background: rgba(217, 119, 87, 0.14); border: 1px solid rgba(240, 147, 107, 0.35);
+}
+.askText { margin: 0; flex: 1; font-size: 0.95rem; line-height: 1.55; color: #ffe6db; }
+.copy {
+  flex: 0 0 auto; cursor: pointer; font: inherit; font-size: 0.82rem; font-weight: 700; color: #fff;
+  padding: 6px 12px; border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.08);
+}
+.copy:hover { background: rgba(255, 255, 255, 0.18); }
+
+/* שאלות */
+.faq { border-radius: 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.11); margin: 0 0 10px; }
+.faq summary { cursor: pointer; list-style: none; padding: 16px 20px; font-weight: 700; font-size: 1.03rem; display: flex; justify-content: space-between; gap: 12px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--orange-l); font-size: 1.3rem; line-height: 1; }
+.faq[open] summary::after { content: "−"; }
+.faq p { margin: 0 20px 14px; line-height: 1.75; color: rgba(255, 255, 255, 0.8); }
+.details { margin-top: 14px; }
+.details summary { cursor: pointer; color: var(--orange-l); font-weight: 700; }
+
+/* תחתית */
+.footer { text-align: center; padding: 50px 0 60px; color: rgba(255, 255, 255, 0.7); line-height: 1.8; }
+.footer small { display: block; margin-top: 24px; font-size: 0.8rem; color: rgba(255, 255, 255, 0.45); }
+
+/* מצב שגיאה */
+.errorBox { max-width: 520px; margin: 0 auto; padding: 90px 0; text-align: center; }
+
+@media (max-width: 760px) {
+  .twoCol { grid-template-columns: 1fr; }
+  .update { grid-template-columns: 1fr; gap: 6px; }
+  .hero { padding-top: 38px; }
+  .shoe { width: 130px; height: 130px; border-radius: 30px; }
+  .glass { padding: 20px 18px; }
+}
