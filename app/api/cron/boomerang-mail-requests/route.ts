@@ -3,7 +3,7 @@ import crypto from "crypto";
 import { ImapFlow } from "imapflow";
 import { Resend } from "resend";
 
-// Daily (see vercel.json): women who can't open links write "הר הכסף" or "מדריך" by email
+// Daily (see vercel.json): women who can't open links write "הר הכסף", "החזר מס" or "מדריך" by email
 // instead of signing up on /boomerang. This finds those emails in the business Gmail and
 // signs each writer up to the Boomerang list through the same Rav Messer form as the page,
 // so the welcome email with the two guides goes out to her automatically.
@@ -24,7 +24,7 @@ const LABEL_DONE = "בומרנג-נוספה";
 const LABEL_REVIEW = "בומרנג-לבדיקה";
 const LOOKBACK = "21d";
 const MAX_PER_RUN = 40;
-const KEYWORDS = ["הר הכסף", "הר כסף", "מדריך", "מדריכים"];
+const KEYWORDS = ["הר הכסף", "הר כסף", "מדריך", "מדריכים", "החזר מס"];
 // Senders that are never a reader asking for the guide.
 const SKIP_SENDER = /(noreply|no-reply|donotreply|mailer-daemon|responder|menifaschool|sh\.menifa|google\.com|vercel|resend|matzavtzvira)/i;
 
@@ -110,7 +110,7 @@ async function findRequests(client: ImapFlow): Promise<Found[]> {
   const all = boxes.find((b) => b.specialUse === "\\All")?.path || "INBOX";
   const lock = await client.getMailboxLock(all);
   try {
-    const query = `newer_than:${LOOKBACK} -from:me -category:promotions -category:social -category:updates -category:forums -label:${LABEL_DONE} -label:${LABEL_REVIEW} {"הר הכסף" "הר כסף" מדריך מדריכים}`;
+    const query = `newer_than:${LOOKBACK} -from:me -category:promotions -category:social -category:updates -category:forums -label:${LABEL_DONE} -label:${LABEL_REVIEW} {"הר הכסף" "הר כסף" מדריך מדריכים "החזר מס"}`;
     const uids = await client.search({ gmraw: query }, { uid: true });
     if (!Array.isArray(uids) || !uids.length) return [];
     const found: Found[] = [];

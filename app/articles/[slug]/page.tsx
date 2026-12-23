@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewCount } from "./ViewCount";
+import { Checklist } from "./Checklist";
 import UmbrellaProducts from "@/components/sections/UmbrellaProducts";
 
 const articles: Record<string, {
@@ -17,7 +18,7 @@ const articles: Record<string, {
   heroVideo?: string;
   viewCount?: number;
   viewInc?: number;
-  sections: { heading: string; body: string; image?: string; imageAlt?: string; images?: { src: string; alt: string }[]; link?: string; linkLabel?: string; links?: { href: string; label: string }[]; tableData?: { headers: string[]; rows: string[][] }; embedUrl?: string; faq?: { q: string; a: string }[]; platformCards?: { name: string; logo: string; bonus: string; bullets: string[]; link: string; linkLabel: string; note?: string; guideLink?: string; guideLabel?: string }[] }[];
+  sections: { heading: string; body: string; image?: string; imageAlt?: string; images?: { src: string; alt: string }[]; link?: string; linkLabel?: string; links?: { href: string; label: string }[]; tableData?: { headers: string[]; rows: string[][] }; embedUrl?: string; faq?: { q: string; a: string }[]; checklist?: { items: string[]; yes: string; no: string }; platformCards?: { name: string; logo: string; bonus: string; bullets: string[]; link: string; linkLabel: string; note?: string; guideLink?: string; guideLabel?: string }[] }[];
 }> = {
   "pension-management-fees": {
     title: "איך לבדוק את דמי הניהול בפנסיה שלך",
@@ -109,6 +110,67 @@ const articles: Record<string, {
       {
         heading: "כמה זמן זה לוקח?",
         body: "הבדיקה עצמה: כמה דקות.\nאם צריך להירשם להזדהות הממשלתית בפעם הראשונה, עוד כמה דקות.\nהטיפול מול החברות אחר כך: בדרך כלל כמה שבועות, תלוי בחברה.\n\nכמה דקות לבדוק. כסף שהוא שלך. אין סיבה לחכות.\n\nכל האמור הוא למטרת העשרה והדרכה בלבד, ואינו מהווה ייעוץ פיננסי, המלצה להשקעה או תחליף לייעוץ מקצועי. כל פעולה בשוק ההון הינה על אחריותך בלבד.",
+      },
+    ],
+  },
+  "hechzer-mas": {
+    title: "החזר מס - הכסף שאולי מחכה לך ברשות המסים",
+    date: "דצמבר 2026",
+    tag: "החזר מס",
+    tagColor: "#124AF0",
+    emoji: "🧾",
+    readTime: "6 דקות קריאה",
+    intro: "הרבה נשים בטוחות שהחזר מס זה עניין של עצמאיות.\n\"יש לי תלוש. המעסיק כבר דאג.\"\n\nאבל המעסיק מחשב את המס\nכאילו עבדת אצלו שנה שלמה,\nורק אצלו.\n\nוכשהחיים קצת יותר מסובכים מזה,\nמילוי מקום, שני בתי ספר, חופשת לידה,\nלפעמים נגבה ממך יותר מדי.\n\nהכסף הזה לא חוזר לבד.\nצריך לבקש אותו.\n\nהמדריך הזה יעזור לך לבדוק, בחינם,\nאם גם אצלך מחכה החזר.",
+    sections: [
+      {
+        heading: "כל שנה, ב-31.12, נסגר חלון",
+        body: "אפשר לבקש החזר מס עד 6 שנים אחורה.\n\nבשנת 2026 אפשר לבקש על השנים 2020 עד 2025.\nאת 2020 אפשר לבקש רק עד 31.12.2026.\nאחרי התאריך הזה, החלון של 2020 נסגר.\n\nבכל שנה נסגרת עוד שנה אחת.\nאז אם עבדת ב-2020, כדאי להתחיל ממנה.",
+      },
+      {
+        heading: "בדיקה של דקה: שווה לך לבדוק?",
+        body: "סמני כל מה שקרה לך,\nבאחת השנים מ-2020 עד 2025:",
+        checklist: {
+          items: [
+            "עבדתי רק חלק מהשנה (התחלתי באמצע השנה, הפסקתי או עזבתי)",
+            "עבדתי בשני מקומות או יותר באותה שנה, למשל בית ספר ועוד מילוי מקום",
+            "הייתי בחופשת לידה או בחל\"ת",
+            "נולד לי ילד, ואני לא בטוחה שבמשכורת ידעו על זה בזמן",
+            "תרמתי למוסד או לעמותה שיש להם אישור לפי סעיף 46, ושמרתי קבלות",
+            "הפקדתי בעצמי לביטוח חיים או לפנסיה, לא דרך המשכורת",
+            "סיימתי תואר, תעודת הוראה או לימודי מקצוע (הזיכוי ניתן בשנים שאחרי הסיום)",
+            "יש לי ילד עם מוגבלות, או שגרתי ביישוב שמקבל הטבת מס",
+          ],
+          yes: "שווה לבדוק.\n\nזה לא אומר שבטוח מגיע לך החזר.\nאבל אלה בדיוק המצבים\nשבהם נגבה לפעמים יותר מדי מס.\n\nהצעד הבא: הסימולטור של רשות המסים, כאן למטה.",
+          no: "לא סימנת כלום?\nייתכן שהמס שלך חושב נכון,\nובמיוחד אם עבדת שנה שלמה במקום אחד.\n\nרוצה לוודא בכל זאת?\nהסימולטור של רשות המסים, כאן למטה, בחינם.",
+        },
+      },
+      {
+        heading: "מה מכינות לפני שמתחילות",
+        body: "טופס 106 מכל מקום עבודה, לכל שנה שבודקות.\nזה סיכום שנתי של המשכורת ושל המס שירד ממנה.\nמבקשים אותו מהנהלת החשבונות של מקום העבודה.\nמורות של משרד החינוך מוצאות אותו גם בפורטל עובדי הוראה.\nמורה ברשת או במוסד פרטי? בהנהלת החשבונות של הרשת.\n\nשווה להציץ בטופס 106 בשורה של מס הכנסה שנוכה.\nאם ירד אפס, אין מה להחזיר על השנה הזו.\n\nנשואה? הבקשה כוללת גם את ההכנסות של בעלך,\nאז צריך גם את טופסי ה-106 שלו.\nזו טעות נפוצה: מגישות חצי בקשה.\n\nבעלך עצמאי, או חייב בדוח שנתי?\nאז המסלול אחר: דוח שנתי משותף.\nכדאי לברר מול רואה חשבון או מוקד רשות המסים.\n\nולפי מה שסימנת:\nקבלות על תרומות לפי סעיף 46.\nאישור מביטוח לאומי על דמי לידה.\nאישור על הפקדות לביטוח חיים או לפנסיה.\nעזבת מקום עבודה ומשכת כסף? גם טופס 161.\n\nוצילום צ'ק או אישור ניהול חשבון,\nכדי שההחזר יידע לאן להגיע.",
+      },
+      {
+        heading: "שלב 1: הסימולטור של רשות המסים",
+        body: "לרשות המסים יש סימולטור חינמי\nלשכירות שלא חייבות להגיש דוח שנתי.\n\nלא צריך להזדהות.\nלא צריך לצרף מסמכים.\nמעתיקות את הנתונים מטופס 106,\nוהסימולטור מראה אם כנראה מגיע לך החזר.\n\nבודקות כל שנה בנפרד.\nיצא שכנראה מגיע לך? עוברות לשלב 2.",
+        link: "https://www.gov.il/he/service/simulator-employee",
+        linkLabel: "לסימולטור החינמי של רשות המסים",
+      },
+      {
+        heading: "שלב 2: מגישות בקשה (טופס 135)",
+        body: "טופס 135 הוא הבקשה להחזר מס.\nמגישות אותו באתר רשות המסים, בלי לצאת מהבית.\n\n1. נכנסות לשירות \"בקשה להחזר מס\" באתר הממשלה (הלינק למטה).\n2. מזדהות מול מערכות מס הכנסה.\n3. בוחרות שנת מס. כל שנה היא בקשה נפרדת.\n4. ממלאות את הנתונים מטפסי ה-106, ומצרפות את המסמכים.\n5. שולחות, ושומרות את מספר הבקשה.\n\nנתקעת? המוקד של רשות המסים: 4954*\n\nהשירות של רשות המסים ניתן בלי עלות.\nיש גם חברות שמגישות בשבילך תמורת אחוז מההחזר. זו בחירה שלך,\nאבל כדאי לדעת שאפשר גם לבד, ובחינם.",
+        link: "https://www.gov.il/he/service/itc135",
+        linkLabel: "לשירות בקשה להחזר מס באתר הממשלה",
+      },
+      {
+        heading: "ואחרי ששולחות?",
+        body: "ההחזר לא מגיע למחרת.\nרשות המסים בודקת את הבקשה,\nוההחזר משולם עם הפרשי הצמדה וריבית.\n\nבינתיים, שווה לסדר גם את השנה הבאה.\nעובדת בכמה מקומות? אפשר לעשות תיאום מס.\nנולד ילד? לוודא שבמשכורת יודעים.\nכך פחות כסף נתקע בדרך מלכתחילה.",
+        link: "https://www.gov.il/he/service/tax-coordination-online",
+        linkLabel: "לתיאום מס מקוון",
+      },
+      {
+        heading: "רוצה שנעשה את זה ביחד?",
+        body: "החזרי מס הם רק חלק אחד מהתמונה.\n\nבליווי האישי אני נכנסת לנעליים שלך,\nועושה סדר בכל הכסף:\nהחזרי מס, קופות שנשכחו, מסלולים ודמי ניהול.\n\nאת כבר משתדלת מספיק.\nהגיע הזמן שגם הכסף שלך ישתדל לחזור הביתה.\n\nהמדריך הוא מידע כללי ואינו ייעוץ מס. כל האמור הוא למטרת העשרה והדרכה בלבד, ואינו מהווה ייעוץ פיננסי, המלצה להשקעה או תחליף לייעוץ מקצועי. כל פעולה בשוק ההון הינה על אחריותך בלבד.",
+        link: "/vip",
+        linkLabel: "לפרטים על הליווי האישי ←",
       },
     ],
   },
@@ -907,6 +969,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <div key={i} className="art-card" style={{ background: "white", borderRadius: 20, padding: "32px 36px", border: "1px solid #E8EDFF", marginBottom: 20 }}>
                 <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "#124AF0", marginBottom: 16, lineHeight: 1.3 }}>{s.heading}</h2>
                 {s.body ? <p style={{ fontSize: "1rem", color: "#444", lineHeight: 2.0, margin: 0, whiteSpace: "pre-line" }}>{s.body}</p> : null}
+                {s.checklist && <Checklist items={s.checklist.items} yes={s.checklist.yes} no={s.checklist.no} />}
                 {s.faq && (
                   <>
                     <style>{`

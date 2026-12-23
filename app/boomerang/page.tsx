@@ -14,6 +14,12 @@ const C = {
   muted: "#6B6F85",
 };
 
+const taxBullets = [
+  "בדיקה של דקה: מסמנות מה קרה לך, ומגלות אם שווה לך לבדוק",
+  "הסימולטור החינמי של רשות המסים, ומה מכינות לפני שמתחילות",
+  "הטעות שבגללה לא מעט נשואות מגישות חצי בקשה",
+];
+
 const harBullets = [
   "איך מוצאות, בחינם ובכמה דקות, קרנות וקופות ששכחת שיש לך",
   "שלב אחרי שלב, עם צילומי מסך מהאתר הרשמי",
@@ -109,17 +115,35 @@ export default function BoomerangPage() {
 
         {/* כותרת */}
         <h1 style={{ textAlign: "center", color: C.navy, fontSize: "clamp(1.75rem, 6vw, 2.5rem)", fontWeight: 800, lineHeight: 1.25, margin: "0 0 12px" }}>
-          שני מדריכים במתנה:
+          שלושה מדריכים במתנה:
           <br />
-          <span style={{ color: C.peri }}>הכסף ששכחת, והכסף של הילדים</span>
+          <span style={{ color: C.peri }}>הכסף שמגיע לך, הכסף ששכחת, והכסף של הילדים</span>
         </h1>
         <p style={{ textAlign: "center", fontSize: "1.1rem", lineHeight: 1.65, color: C.text, margin: "0 auto 26px", maxWidth: 460 }}>
-          נרשמות פעם אחת, ומקבלות את שניהם ישר למייל.
+          נרשמות פעם אחת, ומקבלות את שלושתם ישר למייל.
         </p>
 
-        {/* מדריך 1 - הר הכסף */}
+        {/* מדריך החזר מס */}
+        <div style={{ background: C.card, borderRadius: 22, padding: "24px 22px", boxShadow: "0 10px 30px rgba(27,37,89,0.08)", marginBottom: 22, border: `2px solid ${C.goldSoft}` }}>
+          <p style={{ color: C.navy, fontWeight: 800, fontSize: "1.15rem", margin: "0 0 6px" }}>🧾 מדריך 1: החזר מס</p>
+          <p style={{ fontSize: "1rem", lineHeight: 1.6, color: C.muted, margin: "0 0 14px" }}>
+            מילוי מקום, שני בתי ספר, חופשת לידה. לפעמים נגבה יותר מדי מס, והכסף לא חוזר לבד.
+            <br />
+            <b style={{ color: C.navy }}>את 2020 אפשר לבקש רק עד 31.12.2026.</b>
+          </p>
+          {taxBullets.map((b, i) => (
+            <div key={i} style={{ display: "flex", gap: 12, alignItems: "flex-start", marginBottom: i < taxBullets.length - 1 ? 12 : 0 }}>
+              <span style={{ flexShrink: 0, width: 26, height: 26, borderRadius: "50%", background: C.goldSoft, color: C.navy, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.9rem" }}>
+                {i + 1}
+              </span>
+              <span style={{ fontSize: "1.02rem", lineHeight: 1.55 }}>{b}</span>
+            </div>
+          ))}
+        </div>
+
+        {/* מדריך 2 - הר הכסף */}
         <div style={{ background: C.card, borderRadius: 22, padding: "24px 22px", boxShadow: "0 10px 30px rgba(27,37,89,0.08)", marginBottom: 22 }}>
-          <p style={{ color: C.navy, fontWeight: 800, fontSize: "1.15rem", margin: "0 0 6px" }}>⛰️ מדריך 1: הר הכסף</p>
+          <p style={{ color: C.navy, fontWeight: 800, fontSize: "1.15rem", margin: "0 0 6px" }}>⛰️ מדריך 2: הר הכסף</p>
           <p style={{ fontSize: "1rem", lineHeight: 1.6, color: C.muted, margin: "0 0 14px" }}>
             פנסיה ממקום עבודה קודם, קופה ממילוי מקום, פוליסה שנשכחה. אולי גם אצלך מחכה כסף.
           </p>
@@ -133,7 +157,7 @@ export default function BoomerangPage() {
           ))}
         </div>
 
-        <p style={{ color: C.navy, fontWeight: 800, fontSize: "1.15rem", margin: "0 0 12px", textAlign: "center" }}>🍼 מדריך 2: החיסכון לכל ילד - תנור או מקרר?</p>
+        <p style={{ color: C.navy, fontWeight: 800, fontSize: "1.15rem", margin: "0 0 12px", textAlign: "center" }}>🍼 מדריך 3: החיסכון לכל ילד - תנור או מקרר?</p>
 
         {/* איור */}
         <div style={{ background: C.card, borderRadius: 22, padding: "22px 16px 14px", boxShadow: "0 10px 30px rgba(27,37,89,0.08)", marginBottom: 22 }}>
@@ -164,15 +188,27 @@ export default function BoomerangPage() {
             <div style={{ textAlign: "center", padding: "10px 0" }}>
               <p style={{ fontSize: "1.6rem", margin: "0 0 8px" }}>🎉</p>
               <p style={{ fontSize: "1.25rem", fontWeight: 800, margin: "0 0 10px" }}>המדריכים בדרך אלייך!</p>
-              <p style={{ fontSize: "1rem", lineHeight: 1.6, opacity: 0.85, margin: 0 }}>
+              <p style={{ fontSize: "1rem", lineHeight: 1.6, opacity: 0.85, margin: "0 0 18px" }}>
                 הצצי בתיבת המייל בדקות הקרובות. לא הגיע? בדקי גם בקידומי מכירות או בספאם,
                 <br />
                 או כתבי לי: <a href="mailto:office@matzavtzvira.com" style={{ color: C.goldSoft }}>office@matzavtzvira.com</a>
               </p>
+              <p style={{ fontSize: "1rem", fontWeight: 700, margin: "0 0 10px" }}>לא רוצה לחכות? הנה הם:</p>
+              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                {[
+                  { href: "/articles/hechzer-mas", label: "🧾 מדריך החזר מס" },
+                  { href: "/articles/har-hakessef", label: "⛰️ מדריך הר הכסף" },
+                  { href: "/articles/savings-for-kids", label: "🍼 מדריך החיסכון לכל ילד" },
+                ].map((g) => (
+                  <Link key={g.href} href={g.href} style={{ display: "block", background: C.gold, color: "#fff", borderRadius: 14, padding: "13px 18px", fontWeight: 800, textDecoration: "none" }}>
+                    {g.label} ←
+                  </Link>
+                ))}
+              </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              <p style={{ fontSize: "1.2rem", fontWeight: 800, margin: "0 0 4px", textAlign: "center" }}>שלחי לי את שני המדריכים</p>
+              <p style={{ fontSize: "1.2rem", fontWeight: 800, margin: "0 0 4px", textAlign: "center" }}>שלחי לי את שלושת המדריכים</p>
               <p style={{ fontSize: "0.95rem", opacity: 0.8, margin: "0 0 6px", textAlign: "center" }}>בחינם, ישר למייל</p>
               <input type="text" placeholder="השם שלך" value={name} onChange={(e) => setName(e.target.value)} required dir="rtl" autoComplete="given-name" style={input} aria-label="השם שלך" />
               <input type="email" placeholder="כתובת המייל שלך" value={email} onChange={(e) => setEmail(e.target.value)} required dir="ltr" autoComplete="email" style={{ ...input, textAlign: "right" }} aria-label="כתובת המייל שלך" />
