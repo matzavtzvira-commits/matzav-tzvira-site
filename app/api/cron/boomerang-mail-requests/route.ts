@@ -100,7 +100,8 @@ function classify(f: Found): "request" | "review" | "ignore" {
   const isReply = /^\s*(re|fw|fwd|השב|הועבר)\s*:/i.test(f.subject);
   if (!isReply && hasKeyword(f.subject) && f.subject.length <= 40) return "request";
   if (hasKeyword(f.head) && f.head.length <= 80) return "request";
-  if (hasKeyword(f.head)) return "review";
+  // A long reply in a thread is a conversation (a question, another newsletter), not a request.
+  if (hasKeyword(f.head) && !isReply) return "review";
   return "ignore";
 }
 
