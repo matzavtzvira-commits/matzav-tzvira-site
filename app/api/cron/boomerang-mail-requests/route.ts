@@ -93,21 +93,34 @@ function israelNow() {
 
 const hasKeyword = (s: string) => KEYWORDS.some((k) => s.includes(k));
 
+// request: she asked for the guide ("הר הכסף" as a short subject, or a short note with it).
+// review: the word is in her own words, but inside a longer email - Rivky decides.
+// ignore: the word is only in the quoted thread (a reply to one of our emails, and so on).
+function classify(f: Found): "request" | "review" | "ignore" {
+  const isReply = /^\s*(re|fw|fwd|השב|הועבר)\s*:/i.test(f.subject);
+  if (!isReply && hasKeyword(f.subject) && f.subject.length <= 40) return "request";
+  if (hasKeyword(f.head) && f.head.length <= 80) return "request";
+  if (hasKeyword(f.head)) return "review";
+  return "ignore";
+}
+
 async function findRequests(client: ImapFlow): Promise<Found[]> {
   const boxes = await client.list();
   const all = boxes.find((b) => b.specialUse === "\\All")?.path || "INBOX";
   const lock = await client.getMailboxLock(all);
   try {
-    const query = `newer_than:${LOOKBACK} -from:me -label:${LABEL_DONE} -label:${LABEL_REVIEW} {"הר הכסף" "הר כסף" מדריך מדריכים}`;
+    const query = `newer_than:${LOOKBACK} -from:me -category:promotions -category:social -category:updates -category:forums -label:${LABEL_DONE} -label:${LABEL_REVIEW} {"הר הכסף" "הר כסף" מדריך מדריכים}`;
     const uids = await client.search({ gmraw: query }, { uid: true });
     if (!Array.isArray(uids) || !uids.length) return [];
     const found: Found[] = [];
     for (const uid of uids.slice(-MAX_PER_RUN)) {
-      const msg = await client.fetchOne(String(uid), { envelope: true, bodyStructure: true }, { uid: true });
+      const msg = await client.fetchOne(String(uid), { envelope: true, bodyStructure: true, headers: ["list-unsubscribe", "list-id"] }, { uid: true });
       if (!msg || !msg.envelope) continue;
       const from = msg.envelope.from?.[0];
       const email = (from?.address || "").trim().toLowerCase();
       if (!email || SKIP_SENDER.test(email)) continue;
+      // Newsletters and mailing lists are never a reader asking for the guide.
+      if (msg.headers && msg.headers.toString().trim()) continue;
 
       // Find the text/plain part and download only that.
       let plainPart: string | undefined;
@@ -207,13 +220,15 @@ export async function GET(req: NextRequest) {
     const outcomes: Outcome[] = [];
     const decided = new Map<string, Outcome["action"]>();
     for (const f of found) {
+      const kind = classify(f);
+      if (kind === "ignore") continue;
       const prev = decided.get(f.email);
       if (prev) { outcomes.push({ ...f, action: prev === "review" ? "review" : "already" }); continue; }
       let o: Outcome;
       const st = status.get(f.email);
       if (st === "1") o = { ...f, action: "already" };
       else if (st !== undefined) o = { ...f, action: "review", reason: "הסירה את עצמה מבומרנג בעבר" };
-      else if (!hasKeyword(f.subject) && !hasKeyword(f.head.slice(0, 300))) o = { ...f, action: "review", reason: "המילה מופיעה רק בתוך מייל ארוך" };
+      else if (kind === "review") o = { ...f, action: "review", reason: "כתבה מייל ארוך, לא ברור שביקשה את המדריך" };
       else o = { ...f, action: "added" };
       if (o.action === "added" && !dry) {
         const ok = await subscribe(o.name, o.email);
