@@ -286,6 +286,31 @@ export default function ClaudeBanaaleiBayitPage() {
             שהוא קורא לפני כל משימה,
             כדי לעשות אותה כמו שצריך.`)}
           </p>
+          <p className={s.punch} style={{ marginTop: 40 }}>או במילים של מטבח:</p>
+          <ul className={s.questions} style={{ textAlign: "right" }}>
+            <li>
+              <b style={{ display: "block", marginBottom: 6 }}>📖 קלוד רגיל = ספר מתכונים שמדבר</b>
+              {L(`
+                את שואלת איך מכינים עוגת שוקולד,
+                והוא עונה לך את המתכון.
+                אבל מי שמערבבת, אופה ושוטפת? את.`)}
+            </li>
+            <li>
+              <b style={{ display: "block", marginBottom: 6 }}>🥣 Claude Code = בשלנית שבאה אלייך למטבח</b>
+              {L(`
+                את אומרת ״תכיני עוגת שוקולד״,
+                והיא מערבבת ואופה.
+                בסוף העוגה כבר עומדת על השיש.`)}
+            </li>
+            <li>
+              <b style={{ display: "block", marginBottom: 6 }}>📒 הסקילים = המחברת של סבתא</b>
+              {L(`
+                גם בשלנית טובה, בפעם הראשונה,
+                תכין עוגה רגילה, כמו של כולם.
+                עם המחברת של סבתא וכל הסודות הקטנים,
+                העוגה יוצאת בדיוק כמו שאת אוהבת.`)}
+            </li>
+          </ul>
           <div className={s.vs}>
             <div className={s.vsCol}>
               <div className={s.vsHead}>בלי סקילים</div>
@@ -315,8 +340,10 @@ export default function ClaudeBanaaleiBayitPage() {
             איך להתקין ומה להגדיר.`)}
           </p>
           <p className={s.punch}>
-            את כל זה<br />
-            כבר עשיתי בשבילך.
+            את כל זה כבר עשיתי בשבילך.<br />
+            אני לא נותנת לך עוד ספר מתכונים.<br />
+            אני שולחת לך בשלנית עד הבית,<br />
+            עם המחברת שכתבתי חצי שנה.
           </p>
         </div>
       </section>
