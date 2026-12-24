@@ -53,7 +53,7 @@ export default async function MembersPage({ searchParams }: { searchParams: Prom
           <nav className={s.nav}>
             <a href="#new">מה חדש</a>
             <a href="#install">התקנה</a>
-            <a href="#tools">14 הכלים</a>
+            <a href="#tools">{SKILLS.length} הכלים</a>
             <a href="#faq">כשמשהו לא ברור</a>
           </nav>
         </header>
@@ -103,7 +103,7 @@ export default async function MembersPage({ searchParams }: { searchParams: Prom
         </section>
 
         <section id="tools" className={s.section}>
-          <h2 className={s.h2}>14 הכלים, ואיך מבקשים</h2>
+          <h2 className={s.h2}>{SKILLS.length} הכלים, ואיך מבקשים</h2>
           <p className={s.lead}>
             לא צריך ללמוד אותם מראש. מעתיקים את הבקשה, מדביקים בחלון של קלוד, ולוחצים Enter.<br />
             כל כלי מתחיל בכמה שאלות קצרות, ומוביל צעד אחרי צעד. ואפשר לבקש גם במילים שלך.

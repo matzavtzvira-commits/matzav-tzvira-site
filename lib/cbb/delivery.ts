@@ -195,7 +195,7 @@ export function buildDeliveryEmail(p: Purchase): { subject: string; html: string
   const html = `<!DOCTYPE html><html lang="he" dir="rtl"><body style="margin:0;background:#f4f6fb">
 <div style="max-width:560px;margin:0 auto;padding:32px 22px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.7;color:#1b2333;direction:rtl;text-align:right">
 ${P(hi ? `${esc(hi)}, מזל טוב!` : "מזל טוב!")}
-${P("קלוד בנעלי בית שלך<br>מוכן להורדה.<br>באזור האישי שלך מחכים הקובץ,<br>14 הכלים ואיך מבקשים מכל אחד.")}
+${P("קלוד בנעלי בית שלך<br>מוכן להורדה.<br>באזור האישי שלך מחכים הקובץ,<br>כל הכלים ואיך מבקשים מכל אחד.")}
 <div style="text-align:center;margin:8px 0 34px">
 <a href="${url}" style="display:inline-block;background:#d97757;color:#fff;text-decoration:none;font-weight:bold;font-size:18px;padding:15px 34px;border-radius:40px">לאזור האישי שלך</a>
 </div>
