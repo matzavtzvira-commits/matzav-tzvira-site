@@ -147,6 +147,8 @@
 
 @media (max-width: 760px) {
   .twoCol { grid-template-columns: 1fr; }
+  /* בטלפון: המנוי וההדפסה לפני השלבים, כי את המנוי פותחים לפני ההתקנה */
+  .twoCol > .side { order: -1; }
   .update { grid-template-columns: 1fr; gap: 6px; }
   .hero { padding-top: 38px; }
   .shoe { width: 130px; height: 130px; border-radius: 30px; }

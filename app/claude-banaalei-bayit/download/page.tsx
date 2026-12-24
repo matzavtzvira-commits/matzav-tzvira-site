@@ -84,12 +84,12 @@ export default async function MembersPage({ searchParams }: { searchParams: Prom
               ))}
             </div>
             <div className={`${s.glass} ${s.side}`}>
+              <p><b>לפני שמתחילים: מנוי לקלוד.</b><br />בסוף ההתקנה מתחברים איתו.<br />המסלול הבסיסי (Pro) עולה<br />20 דולר לחודש, לפני מס.</p>
+              <p><a className={s.btnSmall} href={CLAUDE_PLANS} target="_blank" rel="noopener noreferrer">לפתיחת מנוי לקלוד</a></p>
+              <p className={s.muted}>כבר יש לך מנוי? אפשר לדלג.</p>
               <p><b>רוצה את זה על נייר?</b><br />עם תמונה של כל מסך:<br />
                 <a className={s.link} href="/claude-banaalei-bayit/install-guide.pdf" target="_blank" rel="noopener noreferrer">מדריך התקנה להדפסה (PDF)</a>
               </p>
-              <p><b>צריך מנוי לקלוד.</b><br />המסלול הבסיסי (Pro) עולה<br />20 דולר לחודש, לפני מס.</p>
-              <p><a className={s.btnSmall} href={CLAUDE_PLANS} target="_blank" rel="noopener noreferrer">לפתיחת מנוי לקלוד</a></p>
-              <p className={s.muted}>כבר יש לך מנוי? אפשר לדלג.</p>
               <details className={s.details}>
                 <summary>יש סינון באינטרנט?</summary>
                 <p className={s.muted}>לשלוח לספק הסינון לפני ההתקנה, ולבקש לפתוח:</p>
